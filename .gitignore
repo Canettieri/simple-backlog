@@ -1,0 +1,42 @@
+# Dependencies / downloaded SDKs
+node_modules/
+*.nupkg
+/packaging/webview2-sdk/
+
+# Compiled releases / screenshots and test output
+/dist/
+/tests/visual-output/
+*.exe
+*.dll
+*.pdb
+
+# Local data, credentials, backups and runtime profiles
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.slbbackup
+*.enc
+*.lock
+*.log
+.env
+.env.*
+!.env.example
+igdb.credentials*
+credentials.json
+secrets.json
+/backups/
+/safety-backups/
+/covers/
+/edge-profile/
+/webview2-profile/
+
+# Editor / OS temporary files
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+*.tmp
+*.bak
+# One-time local repository setup
+/Inicializar Git.cmd
