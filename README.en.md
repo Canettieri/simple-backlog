@@ -35,7 +35,7 @@ Simple Backlog is not a game launcher or store. It does not install or run games
 3. Extract the entire archive to a folder of your choice.
 4. Run **Simple Backlog.exe**.
 
-Node.js is bundled. The app uses Microsoft WebView2 Runtime in its own window; if necessary, install it from the [official Microsoft website](https://developer.microsoft.com/microsoft-edge/webview2/). Current preview builds are not digitally signed. Each release includes a `.sha256` file to verify the ZIP's integrity.
+Node.js is bundled. The app uses Microsoft WebView2 Runtime in its own window. If the component is missing, the app offers to open the [official Microsoft website](https://developer.microsoft.com/microsoft-edge/webview2/) to install it. No component is installed automatically. Current preview builds are not digitally signed. Each release includes a `.sha256` file to verify the ZIP's integrity.
 
 ### Configure game search
 

@@ -73,6 +73,15 @@ using System.Reflection;
 } finally {
   if (Test-Path -LiteralPath $assemblyInfo) { Remove-Item -LiteralPath $assemblyInfo }
 }
+$testExe = Join-Path $release 'webview2-runtime-tests.exe'
+try {
+  & $csc /nologo /codepage:65001 /target:exe /platform:x64 /main:WebView2RuntimeTests /reference:System.Windows.Forms.dll /reference:System.Drawing.dll "/reference:$release\Microsoft.Web.WebView2.Core.dll" "/reference:$release\Microsoft.Web.WebView2.WinForms.dll" "/out:$testExe" $source (Join-Path $root 'tests\webview2-runtime.test.cs')
+  if ($LASTEXITCODE -ne 0) { throw 'WebView2 dependency tests compilation failed.' }
+  & $testExe
+  if ($LASTEXITCODE -ne 0) { throw 'WebView2 dependency tests failed.' }
+} finally {
+  if (Test-Path -LiteralPath $testExe) { Remove-Item -LiteralPath $testExe }
+}
 [IO.File]::WriteAllText((Join-Path $release 'Abrir ambiente de teste.cmd'),"@echo off`r`nstart `"`" `"%~dp0Simple Backlog.exe`" --demo`r`n",[Text.Encoding]::ASCII)
 $test=Start-Process -FilePath $exe -ArgumentList '--self-test' -WindowStyle Hidden -Wait -PassThru
 if($test.ExitCode -ne 0){throw "Portable self-test failed: $($test.ExitCode)"}

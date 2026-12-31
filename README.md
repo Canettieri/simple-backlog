@@ -35,7 +35,7 @@ O Simple Backlog não é uma loja ou um launcher. Não instala nem executa jogos
 3. Extraia todo o conteúdo para uma pasta de sua preferência.
 4. Abra **Simple Backlog.exe**.
 
-O Node.js já está incluído no pacote. O aplicativo usa o Microsoft WebView2 Runtime em uma janela própria; se necessário, instale-o pelo [site oficial da Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/). A versão atual é uma prévia sem assinatura digital. O arquivo `.sha256` disponibilizado na release permite conferir a integridade do ZIP.
+O Node.js já está incluído no pacote. O aplicativo usa o Microsoft WebView2 Runtime em uma janela própria. Se o componente estiver ausente, o aplicativo oferece a opção de abrir o [site oficial da Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/) para instalá-lo. Nenhum componente é instalado automaticamente. A versão atual é uma prévia sem assinatura digital. O arquivo `.sha256` disponibilizado na release permite conferir a integridade do ZIP.
 
 ### Configurar a pesquisa de jogos
 

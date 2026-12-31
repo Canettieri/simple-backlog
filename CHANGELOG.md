@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## 0.1.7 (em desenvolvimento)
+- Aviso na inicialização quando o WebView2 Runtime estiver ausente, com opção de abrir a página oficial de download da Microsoft.
+
 ## 0.1.6 — 30/12/2026
 - Mascote de controle sorridente aprovado; mesma identidade no menu, favicon e ícone do Windows.
 

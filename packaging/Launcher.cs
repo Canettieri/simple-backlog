@@ -30,9 +30,10 @@ internal static class Program
             if (!File.Exists(runtime) || !File.Exists(script))
                 throw new FileNotFoundException("Extraia o pacote completo antes de abrir o Simple Backlog.");
             // This also verifies that the native loader and installed runtime are available.
-            string version = CoreWebView2Environment.GetAvailableBrowserVersionString();
-            if (String.IsNullOrWhiteSpace(version))
-                throw new InvalidOperationException("Microsoft WebView2 Runtime não encontrado.");
+            if (!WebView2Dependency.Ensure(
+                () => CoreWebView2Environment.GetAvailableBrowserVersionString(null, WebView2Dependency.CreateOptions()),
+                selfTest, WebView2Dependency.ConfirmDownload, WebView2Dependency.OpenDownload, WebView2Dependency.ShowManualLink))
+                return 1;
             if (selfTest)
             {
                 using (Process p = Process.Start(CreateStartInfo(root, runtime, script, "")))
@@ -70,6 +71,54 @@ internal static class Program
         info.EnvironmentVariables.Remove("NODE_OPTIONS");
         info.EnvironmentVariables.Remove("NODE_PATH");
         return info;
+    }
+}
+
+internal static class WebView2Dependency
+{
+    internal const string OfficialUrl = "https://developer.microsoft.com/microsoft-edge/webview2/";
+    private static bool Portuguese { get { return System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "pt"; } }
+
+    internal static CoreWebView2EnvironmentOptions CreateOptions()
+    {
+        return new CoreWebView2EnvironmentOptions
+        {
+            AllowSingleSignOnUsingOSPrimaryAccount = false,
+            ReleaseChannels = CoreWebView2ReleaseChannels.Stable
+        };
+    }
+
+    internal static bool Ensure(Func<string> probe, bool selfTest, Func<bool> confirm, Action open, Action manualLink)
+    {
+        try { if (!String.IsNullOrWhiteSpace(probe())) return true; }
+        catch (WebView2RuntimeNotFoundException) { }
+        if (!selfTest && confirm())
+        {
+            try { open(); }
+            catch (Exception) { manualLink(); }
+        }
+        return false;
+    }
+
+    internal static bool ConfirmDownload()
+    {
+        string message = Portuguese
+            ? "O Microsoft WebView2 Runtime é necessário para abrir o Simple Backlog e ainda não está instalado neste computador.\n\nDeseja abrir a página oficial da Microsoft para baixá-lo? Depois de instalar o componente, abra o aplicativo novamente."
+            : "Microsoft WebView2 Runtime is required to open Simple Backlog and is not installed on this computer.\n\nWould you like to open the official Microsoft download page? After installing the component, open the app again.";
+        return MessageBox.Show(message, "Simple Backlog", MessageBoxButtons.YesNo,
+            MessageBoxIcon.Information, MessageBoxDefaultButton.Button2) == DialogResult.Yes;
+    }
+
+    internal static void OpenDownload()
+    {
+        Process.Start(new ProcessStartInfo(OfficialUrl) { UseShellExecute = true });
+    }
+
+    internal static void ShowManualLink()
+    {
+        MessageBox.Show((Portuguese ? "Não foi possível abrir o navegador. Copie o endereço abaixo e acesse-o manualmente:" :
+            "Could not open the browser. Copy the address below and open it manually:") + "\n\n" + OfficialUrl,
+            "Simple Backlog", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 }
 
@@ -172,8 +221,7 @@ internal sealed class BacklogWindow : Form
             string profile = Path.Combine(Environment.GetEnvironmentVariable("LOCALAPPDATA") ?? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                 "Simple Backlog", demo ? "demo" : "library", "webview2-profile");
             Directory.CreateDirectory(profile);
-            var options = new CoreWebView2EnvironmentOptions();
-            options.AllowSingleSignOnUsingOSPrimaryAccount = false;
+            var options = WebView2Dependency.CreateOptions();
             var environment = await CoreWebView2Environment.CreateAsync(null, profile, options);
             if (closing) return;
             await view.EnsureCoreWebView2Async(environment);
@@ -221,7 +269,11 @@ internal sealed class BacklogWindow : Form
             if (!closing)
             {
                 ExitCode = 1;
-                MessageBox.Show(this, ex.Message + "\n\n" + Details(), Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                if (ex is WebView2RuntimeNotFoundException)
+                    WebView2Dependency.Ensure(() => { throw ex; }, false, WebView2Dependency.ConfirmDownload,
+                        WebView2Dependency.OpenDownload, WebView2Dependency.ShowManualLink);
+                else
+                    MessageBox.Show(this, ex.Message + "\n\n" + Details(), Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 Close();
             }
         }

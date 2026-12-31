@@ -7,7 +7,8 @@ SIMPLE BACKLOG — versão @VERSION@ (Windows x64)
 Não é necessário instalar Node.js: o runtime está incluído. A janela
 própria usa Microsoft WebView2 Runtime (independente do navegador Edge)
 e componentes do Windows (.NET Framework e PowerShell). Se o runtime
-WebView2 não estiver instalado, instale-o pelo site oficial da Microsoft:
+WebView2 não estiver instalado, o aplicativo oferece a opção de abrir
+o site oficial da Microsoft para baixá-lo. A instalação é manual:
 https://developer.microsoft.com/microsoft-edge/webview2/
 
 DADOS
