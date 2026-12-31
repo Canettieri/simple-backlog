@@ -1,85 +1,84 @@
-# Simple Backlog
+<div align="center">
+  <img src="app/assets/app-icon.png" alt="Logotipo do Simple Backlog" width="100">
+  <h1>Simple Backlog</h1>
+  <p>Sua biblioteca de jogos. Seu histórico. No seu computador.</p>
+  <p><strong>Windows x64</strong> · Portátil · Prévia em desenvolvimento</p>
+  <p><a href="https://github.com/Canettieri/simple-backlog/releases"><strong>Baixar Simple Backlog</strong></a> · <a href="README.en.md">English</a> · <a href="CHANGELOG.md">Histórico de versões</a></p>
+</div>
 
-## Versão portátil de teste (Windows x64)
+O Simple Backlog é um aplicativo desktop para organizar os jogos que você já zerou, está jogando ou pretende jogar. Registre seu progresso, consulte sua coleção e relembre suas experiências em uma interface focada nas capas dos jogos.
 
-A versão empacotada está em `dist/SimpleBacklog-0.1.6-preview-win-x64/`. Feche o aplicativo anterior e abra `Simple Backlog.exe` dentro dessa pasta. O ZIP de mesmo nome permite transportar o conjunto; extraia-o por inteiro. Não exige instalar Node.js e usa o WebView2 Runtime dentro de uma janela própria e componentes do Windows. A biblioteca permanece no perfil local da conta Windows e não é copiada para o pacote. Para transferência de dados, exporte e restaure um backup.
+Não é necessário ter uma conta do Simple Backlog. A biblioteca fica no seu computador, sem sincronização obrigatória com a nuvem. A pesquisa por jogos utiliza a [IGDB](https://www.igdb.com/), com suas próprias credenciais de API.
 
-Compilação local reproduzível: `.\packaging\build.ps1 (PowerShell)` (em uma pasta de saída sem compilação anterior). O script valida os checksums do runtime oficial e da licença, compila o lançador, executa um autoteste em memória e gera o ZIP com checksums. Os 19 testes automatizados do backend passaram. O funcionamento interativo do novo executável e o uso offline precisam de validação pelo usuário. A compilação não é assinada e ainda não é uma distribuição pública.
+![Biblioteca do Simple Backlog no tema escuro](docs/library-preview.jpg)
 
+*Interface de demonstração com jogos e capas fictícios.*
 
-## Etapa atual: integração IGDB
+## Funcionalidades
 
-Feche a versão anterior e abra `Simple Backlog.exe` na pasta da versão em `dist/`. O atalho abre a versão portátil com Node.js incluído e WebView2 em janela própria, com serviço HTTP restrito ao computador (loopback e token de sessão). Os atalhos de desenvolvimento com Edge ficam em `scripts/`.
+- **Biblioteca de jogos:** capas, pesquisa dinâmica na IGDB, metadados, filtros por plataforma, gênero, status e avaliação.
+- **Progresso:** organize a coleção em Finalizados, Jogando, Próximos a jogar, Adquiridos e Abandonados. Combine status quando fizer sentido.
+- **Histórico pessoal:** registre cada conclusão, a plataforma utilizada, o tempo jogado, os favoritos e a conclusão de 100%.
+- **Notas e anotações:** avaliação pessoal de 0 a 10 e espaço de texto livre com salvamento automático para impressões, dicas, macetes ou reviews.
+- **Expansões:** acompanhe o progresso das DLCs e expansões dentro do jogo principal.
+- **Sorteio:** escolha aleatoriamente um dos jogos que pretende jogar.
+- **Estatísticas:** acompanhe conclusões, avaliações e outros indicadores da sua biblioteca.
+- **Backup e lixeira:** backups automáticos, exportação, restauração e recuperação de jogos removidos.
+- **Idiomas:** português do Brasil e inglês. Os metadados são exibidos conforme disponibilizados pela fonte.
 
-A **biblioteca real começa vazia**. Os jogos fictícios e alterações da etapa anterior continuam no atalho `scripts/Abrir ambiente de teste.cmd`; o protótipo visual original permanece em `prototype/index.html`.
+O Simple Backlog não é uma loja ou um launcher. Não instala nem executa jogos, não oferece wishlist de compras e não importa bibliotecas de outros serviços.
 
-## Configurar o acesso individual à IGDB
+## Como baixar e usar
 
-1. Crie ou entre na sua conta Twitch e ative a autenticação em dois fatores.
-2. Acesse https://dev.twitch.tv/console/apps e registre uma aplicação com nome de sua escolha (ex.: Simple Backlog - seu nome).
-3. Use `http://localhost` como OAuth Redirect URL e selecione o tipo de cliente **Confidential**. Se a interface pedir categoria, escolha a categoria apropriada ao aplicativo.
-4. Abra o gerenciamento da aplicação, copie o Client ID e gere um Client Secret.
-5. No Simple Backlog, abra Configurações > IGDB > Configurar (ou Adicionar jogo na biblioteca vazia). Informe os dois valores e clique em Testar e salvar. Não envie o segredo por conversa, e-mail ou print.
-6. Pesquise um jogo pelo nome (pelo menos três caracteres), escolha o resultado e a classificação, e adicione-o. As capas incluídas são baixadas para uso offline.
+1. Acesse a página de [Releases](https://github.com/Canettieri/simple-backlog/releases).
+2. Baixe o arquivo ZIP para Windows x64 de uma das versões disponíveis.
+3. Extraia todo o conteúdo para uma pasta de sua preferência.
+4. Abra **Simple Backlog.exe**.
 
-O app testa o acesso por meio de sua camada de serviço local, guarda as credenciais criptografadas com Windows DPAPI (usuário atual), obtém um token de aplicação em memória e o renova conforme necessário. A API usa as credenciais da própria aplicação registrada por você. Não há credencial compartilhada, cadastro de conta do Simple Backlog, servidor remoto ou envio de avaliações, notas e histórico para a IGDB. A pesquisa consulta a fonte online; as informações do jogo são salvas localmente. A IGDB documenta o cache local, mas a adequação do fluxo BYOK para distribuição pública deve ser validada antes do lançamento geral.
+O Node.js já está incluído no pacote. O aplicativo usa o Microsoft WebView2 Runtime em uma janela própria; se necessário, instale-o pelo [site oficial da Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/). A versão atual é uma prévia sem assinatura digital. O arquivo `.sha256` disponibilizado na release permite conferir a integridade do ZIP.
 
-Documentação da fonte e autenticação: https://api-docs.igdb.com/ e https://dev.twitch.tv/docs/authentication/getting-tokens-oauth/.
+### Configurar a pesquisa de jogos
 
-## Dados
+Para cadastrar jogos reais, configure suas próprias credenciais da IGDB:
 
-- Biblioteca real: `%LOCALAPPDATA%\Simple Backlog\library\biblioteca.sqlite`
-- Capas reais: `%LOCALAPPDATA%\Simple Backlog\library\covers\`
-- Credenciais protegidas: `%LOCALAPPDATA%\Simple Backlog\library\igdb.credentials.enc` (não serão incluídas nos backups).
-- Biblioteca fictícia: `%LOCALAPPDATA%\Simple Backlog\demo\biblioteca.sqlite`
+1. Entre na [Twitch Developer Console](https://dev.twitch.tv/console/apps) com uma conta Twitch que tenha autenticação em dois fatores.
+2. Registre uma aplicação com um nome de sua escolha. Use `http://localhost` como OAuth Redirect URL e o tipo de cliente **Confidential**.
+3. Nas configurações da aplicação, copie o **Client ID** e gere um **Client Secret**.
+4. No Simple Backlog, acesse **Configurações → IGDB → Configurar**.
+5. Informe as credenciais e selecione **Testar e salvar**.
+6. Pesquise um jogo pelo nome (a partir de três caracteres), escolha o resultado e uma classificação.
 
-Esses arquivos ficam fora da pasta de projeto no OneDrive. Desconectar a IGDB remove somente as credenciais e preserva jogos, capas e dados pessoais. Metadados e capas já cadastrados podem ser consultados offline. Metadados ficam no idioma disponibilizado pela fonte; não há tradução automática. Campos indisponíveis permanecem ocultos. Capturas, trailers e fontes complementares ainda não foram implementados.
+A chave é protegida localmente pelo Windows. Nunca compartilhe o Client Secret em issues, logs, mensagens ou capturas de tela. A integração não requer uma chave compartilhada nem um servidor central.
 
-## Testes
+Consulte a [documentação da API IGDB](https://api-docs.igdb.com/) e a [documentação de autenticação da Twitch](https://dev.twitch.tv/docs/authentication/getting-tokens-oauth/).
 
-- `node --test tests/store.test.cjs tests/http.test.cjs tests/igdb.test.cjs`: persistência, integridade, HTTP, autenticação e mídia via respostas simuladas, cache de capas, atualização sem perda de informações pessoais e DPAPI real com dados fictícios.
-- `tests/online-ui.html`: tela de credenciais, busca dinâmica, descarte de resultados obsoletos, cadastro real simulado, atualização e desconexão.
-- `tests/ui.html`: fluxos de persistência na interface com adaptador simulado. Protótipo aprovado preservado.
-- **A chamada à API real precisa ser validada com as credenciais do usuário**, pois não foram fornecidas e a rede é restrita no ambiente de desenvolvimento.
+Para experimentar a interface sem fazer essa configuração, execute `Abrir ambiente de teste.cmd`, incluído no ZIP. A demonstração usa uma biblioteca separada de dados fictícios.
 
-Próximas etapas: validar acesso online real, completar detalhes do catálogo conforme dados retornados, backup e restauração, distribuição Windows final. Veja `REQUISITOS.md`.
+## Seus dados e backups
 
-## Backups e restauração (etapa atual)
+A biblioteca, as notas, as avaliações, o histórico e as capas em cache são armazenados localmente. Jogos cadastrados podem ser consultados sem internet; pesquisa, novos cadastros e atualização de metadados exigem conexão.
 
-Em Configurações > Dados e backups:
-- Backup automático diário quando a biblioteca foi alterada, enquanto o aplicativo está aberto e na próxima abertura. Ativo por padrão; retenção de 10 arquivos automáticos, ajustável de 1 a 50.
-- Pasta de destino configurável pelo seletor de pastas do Windows. O destino padrão da biblioteca real é `%LOCALAPPDATA%\Simple Backlog\library\backups`.
-- Exportar backup abre o seletor de arquivo do Windows e cria um único arquivo `.slbbackup` versionado. Ele contém uma cópia consistente do SQLite, as capas referenciadas pela biblioteca e as preferências de backup, com verificação SHA-256 para cada entrada. O conteúdo não é criptografado; mantenha o arquivo em local confiável. Credenciais da IGDB e arquivos de perfil do Edge nunca são incluídos.
-- Restaurar backup substitui a biblioteca do ambiente correspondente, após confirmação e validação do formato, checksums, esquema SQLite, modo e capas. Uma cópia de segurança da biblioteca anterior é criada em `%LOCALAPPDATA%\Simple Backlog\library\safety-backups` (ou na pasta correspondente do ambiente de teste). A pasta de destino de backup permanece a configuração local da instalação; idioma e preferências de backup são recuperados. Backups automáticos antigos são removidos conforme retenção; exportações manuais e cópias de segurança pré-restauração não são excluídas pela rotina.
-- O aplicativo mantém dados e capas offline. A restauração em outro computador não requer as credenciais para consultar os jogos já cadastrados; a pesquisa e atualização online exigem configurar novamente a API.
+O armazenamento fica em `%LOCALAPPDATA%\Simple Backlog\`, fora da pasta do programa. Mover a pasta do aplicativo para outro computador não transfere a biblioteca. Use **Configurações → Dados e backups** para exportar e restaurar um arquivo `.slbbackup`.
 
-Validação: `node --test tests/backup.test.cjs tests/backup-http.test.cjs` verifica cópia íntegra, restauração entre instalações, rejeição de corrupção/modo incorreto, retenção e rotas HTTP. `tests/backup-ui.html` usa seletores simulados para verificar os fluxos de interface. Os seletores nativos do Windows tiveram sintaxe validada, mas o uso interativo precisa ser aprovado pelo usuário no Windows normal. A integração real IGDB foi aprovada pelo usuário; consulta offline no computador do usuário ainda não testada.
+- Backup automático diário quando houver alterações, com retenção e pasta configuráveis.
+- Exportação e restauração de backups do próprio aplicativo.
+- Backup de segurança antes de substituir a biblioteca na restauração.
+- Credenciais da IGDB excluídas dos backups: configure-as novamente em outro computador.
 
-Correção 0.1.1: perfil temporário isolado do Edge, tolerância à transferência do processo da janela e sinal autenticado de interface ativa. Diagnóstico de abertura em launch.log, na pasta de dados local. Testes de ciclo de vida e autenticação aprovados; teste visual no Windows real pendente.
+Os backups não são criptografados; guarde-os em um local de confiança.
 
-Correção 0.1.2: janela Windows Forms com WebView2 e perfil de dados local dedicado, sem abrir o navegador ao iniciar. SSO, autofill e salvamento de senhas desativados; links oficiais abrem externamente apenas por clique. O host espera as gravações da interface, encerra o Node por pipe e aguarda o backup. O SDK 1.0.2903.40 (.nupkg na raiz) é validado pelo SHA-256 e as DLLs originais assinadas da Microsoft são incluídas com licença e avisos. 19 testes do backend e autoteste do runtime aprovados; abertura visual e comportamento do PIN ainda serão validados no Windows do usuário.
+## Desenvolvimento
 
-Versão 0.1.3: revisão de identidade visual utilizando a paleta Cubo Mágiko aprovada. Menu azul-marinho, ações principais azuis, status e indicadores em turquesa/amarelo/coral, gráficos com cores distintas. A estrutura e os dados foram mantidos. Validação visual em 1440x960 com dados fictícios (biblioteca, detalhes, estatísticas); 44 verificações de interface, 19 testes backend e autoteste do pacote aprovados.
+A interface é feita com HTML, CSS e JavaScript. O backend usa Node.js 24 e SQLite, com serviço HTTP restrito ao computador local. O executável Windows usa C#/.NET Framework, Windows Forms e WebView2.
 
-Versão 0.1.4: menu lateral retorna à cor original #151B27; coração de favoritos em vermelho no menu, nas capas e nos detalhes, com amarelo mantido nas notas e no diamante de 100%. Demais cores, funcionalidade e dados preservados. 19 testes backend e autoteste do pacote aprovados.
+O código, os testes, a compilação local e o processo de publicação estão descritos no [guia de desenvolvimento](docs/DEVELOPMENT.md). O histórico de mudanças fica no [CHANGELOG](CHANGELOG.md).
 
-Versão 0.1.5: símbolo original de controle estilizado, usando azul-marinho, turquesa, creme, amarelo e coral. O mesmo desenho é usado no menu, favicon e ícone Windows em sete tamanhos. Sem alteração nos dados ou funcionalidades. 19 testes de backend e autoteste do pacote aprovados.
+## Estado do projeto
 
-Versão 0.1.6: mascote de controle sorridente aprovado por Paulo, sem sombra lateral, corpo branco-creme, direcional azul e três botões compactos amarelo, coral e turquesa. Exatamente a composição escolhida, com transparência e sete tamanhos de ícone Windows. Nenhuma alteração de dados ou funções. 19 testes backend e autoteste do pacote aprovados.
+O Simple Backlog está em fase de prévia. A interface atual usa tema escuro; o tema claro e outras melhorias estão planejados. Alguns fluxos, especialmente o uso offline em diferentes computadores e o comportamento da janela do Windows, ainda precisam de validação mais ampla.
 
-## Publicação automática (GitHub Actions)
+A integração IGDB depende da disponibilidade da API e dos termos do provedor. O modelo de credenciais individuais para distribuição geral ainda precisa de validação. Metadados e capas de jogos reais pertencem aos respectivos titulares; o Simple Backlog não é afiliado à IGDB, à Twitch ou à Microsoft.
 
-O workflow `.github/workflows/release.yml` é executado quando uma tag de versão é enviada ao GitHub. Exemplos: `v0.1.6-preview`, `v0.2.0-beta.1`, `v1.0.0`. Ele baixa as dependências oficiais fixadas por checksum, executa todos os testes automatizados do backend, compila o pacote x64, executa o autoteste do executável e publica o ZIP e seu SHA-256. Tags com sufixo são pré-releases. O repositório e as releases continuam privados.
+## Feedback
 
-Para publicar a partir de um clone Git atualizado:
-
-```powershell
-git tag v0.1.6-preview
-git push origin v0.1.6-preview
-```
-
-Também é possível iniciar o workflow em Actions > Release Windows x64 > Run workflow, selecionando main e informando uma nova tag. Nesse caso, a tag é criada na publicação, após a compilação e os testes.
-
-Para desenvolvimento local, `VERSION` define a versão padrão do pacote. O workflow utiliza a tag em vez desse valor. O comando `./packaging/build.ps1 -Version 0.2.0-beta.1` gera um pacote local com uma versão explícita. O diretório de destino pode ser alterado com `-OutputDirectory`. Os pacotes já existentes não são sobrescritos. A biblioteca do usuário e suas credenciais não integram o pacote.
-
-Os atalhos auxiliares de teste e desenvolvimento ficam em `scripts/`. Para abrir o protótipo, use `prototype/index.html`. Para usar a versão portátil, extraia o ZIP e abra o executável diretamente.
+Encontrou um erro ou tem uma sugestão? Use as [Issues do GitHub](https://github.com/Canettieri/simple-backlog/issues). Informe a versão do aplicativo, o contexto e os passos para reproduzir o problema. Não inclua suas credenciais, dados da biblioteca ou backups ao abrir uma issue.

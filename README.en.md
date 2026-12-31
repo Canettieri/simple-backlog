@@ -1,0 +1,69 @@
+<div align="center">
+  <img src="app/assets/app-icon.png" alt="Simple Backlog logo" width="100">
+  <h1>Simple Backlog</h1>
+  <p>Your games. Your history. On your computer.</p>
+  <p><strong>Windows x64</strong> · Portable · Development preview</p>
+  <p><a href="https://github.com/Canettieri/simple-backlog/releases"><strong>Download Simple Backlog</strong></a> · <a href="README.md">Português do Brasil</a> · <a href="CHANGELOG.md">Changelog</a></p>
+</div>
+
+Simple Backlog is a desktop app for organizing the games you have finished, are playing, or plan to play. Track your progress, browse your collection, and revisit your gaming history in a cover-focused interface.
+
+No Simple Backlog account is required. Your library stays on your computer without mandatory cloud synchronization. Game discovery uses [IGDB](https://www.igdb.com/) with your own API credentials.
+
+![Simple Backlog library in dark mode](docs/library-preview.jpg)
+
+*Demonstration interface with fictional games and cover art.*
+
+## Features
+
+- Browse game covers, search IGDB, and filter by platform, genre, status, and rating.
+- Track finished, playing, next-to-play, acquired, and abandoned games; combine statuses where appropriate.
+- Record each completion, played platforms, playtime, favorites, and 100% completion.
+- Rate games from 0 to 10 and write automatically saved personal notes, tips, or reviews.
+- Track DLC and expansion progress within the main game.
+- Randomly pick a game from your next-to-play list.
+- View personal library statistics.
+- Back up and restore your data, or recover deleted games from the trash.
+- Use the interface in Brazilian Portuguese or English. Game metadata is displayed as provided by the source.
+
+Simple Backlog is not a game launcher or store. It does not install or run games, maintain purchase wishlists, or import other services' libraries.
+
+## Download and run
+
+1. Open [Releases](https://github.com/Canettieri/simple-backlog/releases).
+2. Download the Windows x64 ZIP package.
+3. Extract the entire archive to a folder of your choice.
+4. Run **Simple Backlog.exe**.
+
+Node.js is bundled. The app uses Microsoft WebView2 Runtime in its own window; if necessary, install it from the [official Microsoft website](https://developer.microsoft.com/microsoft-edge/webview2/). Current preview builds are not digitally signed. Each release includes a `.sha256` file to verify the ZIP's integrity.
+
+### Configure game search
+
+1. Sign in to the [Twitch Developer Console](https://dev.twitch.tv/console/apps) with two-factor authentication enabled.
+2. Register an application with a name of your choice, set the OAuth Redirect URL to `http://localhost`, and select **Confidential** as the client type.
+3. Copy the **Client ID** and generate a **Client Secret**.
+4. In Simple Backlog, go to **Settings → IGDB → Configure**.
+5. Enter the credentials and choose the option to test and save them.
+6. Search for a game (at least three characters), select a result, and assign a status.
+
+Your credentials are protected locally by Windows. Never share your Client Secret in issues, logs, messages, or screenshots. No shared API key or central service is required.
+
+See the [IGDB API documentation](https://api-docs.igdb.com/) and [Twitch authentication documentation](https://dev.twitch.tv/docs/authentication/getting-tokens-oauth/).
+
+To try the interface without configuring IGDB, run the included `Abrir ambiente de teste.cmd` file. It uses a separate fictional demo library.
+
+## Local data and backups
+
+Your library, ratings, notes, history, and cached covers are stored locally in `%LOCALAPPDATA%\Simple Backlog\`. Existing games can be viewed offline; online access is required for searches, new games, and metadata updates.
+
+Move your library to another computer by exporting and restoring a `.slbbackup` file through **Settings → Data and backups**. Automatic daily backups run when data has changed, with configurable retention and destination. Restoration creates a safety backup before replacing the current library.
+
+IGDB credentials are excluded from backups and must be configured again on another computer. Backups are not encrypted, so keep them in a trusted location.
+
+## Development and project status
+
+The app uses HTML, CSS, JavaScript, Node.js 24, SQLite, C#/.NET Framework, Windows Forms, and WebView2. See the [development guide (Portuguese)](docs/DEVELOPMENT.md) and [changelog](CHANGELOG.md).
+
+Simple Backlog is a development preview. Dark mode is available today; light mode is planned. Broader Windows and offline testing is still needed. The IGDB integration depends on API availability and provider terms, and the individual-credentials model still needs validation for general distribution. Third-party game metadata and covers belong to their respective owners. Simple Backlog is not affiliated with IGDB, Twitch, or Microsoft.
+
+Report bugs and suggestions through [GitHub Issues](https://github.com/Canettieri/simple-backlog/issues). Include the app version and reproduction steps, but never credentials, personal library data, or backups.
