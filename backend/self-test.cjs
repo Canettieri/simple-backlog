@@ -9,6 +9,8 @@ assert.equal(process.arch,'x64');
 const store=new LibraryStore(':memory:',{demo:true});
 try {
   assert.ok(Array.isArray(store.state().games));
+  assert.match(store.state().version,/^\d+\.\d+\.\d+(?:-(?:preview|alpha|beta|rc)(?:\.\d+)?)?$/);
+  assert.equal(store.state().version,fs.readFileSync(path.join(__dirname,'..','VERSION'),'utf8').trim());
   assert.equal(store.db.prepare('SELECT 1 AS ok').get().ok,1);
 } finally {store.close()}
 for(const file of ['index.html','app.js','storage.js','shortcuts.js','style.css','assets/covers.png','assets/app-icon.png']){

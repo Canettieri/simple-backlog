@@ -17,7 +17,7 @@
   check(document.querySelector('#monthlyYear').value===year,'current year selected');
   check(document.querySelectorAll('[data-month]').length===12,'12 months displayed');
   check(monthly(1)===2&&monthly(12)===1&&monthly(2)===0,'repeat completions, month boundaries and trash exclusion');
-  check(total()===3&&annual(year)===4,'month total excludes year-only entry, annual includes it');
+  check(total()===3&&annual(year)===4,'month total excludes year-only entry, annual includes it');check(document.querySelector('[data-undated]').dataset.undated==='1'&&document.querySelector('[data-metric="trophy"] .value').textContent==='8','undated completion counted in overall totals but not years');
   check(document.querySelector('[data-year-only]').dataset.yearOnly==='1','year-only explanation');
   check(annual(past)===2,'historical year included in annual chart');
   select(second);check(monthly(2)===1&&monthly(1)===0&&total()===1,'select another year');

@@ -1,5 +1,28 @@
 # Histórico de versões
 
+## 0.2.0 - 31/12/2026
+- Tema claro opcional, com fundo creme, superfícies brancas, menu lateral branco, textos escuros e seleção azul-clara. A preferência é salva na biblioteca e incluída no backup.
+- Inclusão opcional das credenciais IGDB em backups manuais e automáticos, com opções independentes, criptografia AES-256-GCM e senha. Restauração permite recuperar as credenciais ou apenas a biblioteca; backups anteriores permanecem compatíveis.
+- Novos atalhos padrão: Ctrl+Z (adicionar), Ctrl+X (pesquisar), Ctrl+C (configurações) e Ctrl+V (abrir/fechar filtros), preservando as combinações já configuradas.
+- Opções de inclusão de credenciais agrupadas visualmente nas configurações de backup.
+- Ctrl+Z, Ctrl+Y, Ctrl+A, Ctrl+C, Ctrl+X, Ctrl+V e variantes com Shift podem ser atribuídos a ações; em campos de texto continuam com o comportamento de edição.
+- Menus, filtros e indicadores seguem a prioridade Finalizado, Jogando, Abandonado, Próximos a jogar e Adquirido.
+- Nova opção Deixar sem data ao registrar ou editar conclusões; contabiliza no total, sem atribuir a um mês ou ano.
+- Ao retirar a última classificação, alerta antes de mover o jogo para a lixeira; a restauração exige escolher uma nova classificação.
+- Corrigida a remoção da classificação Finalizado: a capa, a lista e os filtros refletem o status atual, com opção de manter ou apagar definitivamente o histórico. Se for a única classificação, permite escolher outra.
+- Botão Fazer backup agora salva uma cópia manual na pasta configurada, sem diálogo e sem depender do backup automático diário.
+- Contorno ao passar o mouse ou navegar com o teclado usa a cor da classificação prioritária, com opção independente nas configurações.
+- Filtros em painel flutuante com animação suave, sem deslocar a biblioteca, e indicação da quantidade de filtros ativos.
+- Ícone de conclusão em 100% substituído pelo Lucide Gem.
+- Contorno dourado interno e brilho sutil nas capas dos jogos classificados como Jogando, com opção de desativar o destaque nas configurações.
+- Capas da lixeira sem marcadores de status, favoritos ou 100%; linhas divisórias apenas entre os itens.
+- Menu de contexto próprio nas capas, com classificações, favoritos, 100%, registro de nova conclusão, detalhes e envio à lixeira.
+- Ordenação da biblioteca: mais recentes primeiro (padrão) ou jogando primeiro, com preferência salva localmente.
+- Confirmações de envio à lixeira e exclusão definitiva agora usam janelas do próprio aplicativo, com capa e título do jogo.
+- Corrigido o salvamento da plataforma jogada ao registrar uma conclusão, tanto na adição pela IGDB quanto em jogos já cadastrados.
+- Menu de contexto do navegador desativado; atalhos de edição de texto continuam disponíveis.
+- Versão do aplicativo exibida no rodapé, obtida automaticamente do pacote.
+
 ## 0.1.10 - 31/12/2026
 - Jogando passa a ser incompatível com Abandonado e Próximos a jogar; a troca automática preserva o histórico e os outros status.
 - Ordem de prioridade fixa dos dois status nas capas: Finalizado, Jogando, Abandonado, Próximo a jogar e Adquirido.

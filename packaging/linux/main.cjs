@@ -8,6 +8,7 @@ const {LibraryStore}=require('../../backend/store.cjs');
 const {createServer}=require('../../backend/server.cjs');
 const {IgdbClient}=require('../../backend/igdb.cjs');
 const {BackupManager}=require('../../backend/backup.cjs');
+const {BackupKeyVault}=require('../../backend/backup-credentials.cjs');
 const {LinuxCredentialVault}=require('./vault.cjs');
 
 const selfTest=process.argv.includes('--self-test');
@@ -38,7 +39,7 @@ async function requestClose(event){if(closed)return;event.preventDefault();if(cl
 async function start(){
   store=new LibraryStore(path.join(root,'biblioteca.sqlite'),{demo});
   const igdb=demo?null:new IgdbClient({vault:new LinuxCredentialVault(path.join(root,'igdb.credentials.enc'),safeStorage),coverDir:path.join(root,'covers')});
-  backups=new BackupManager(store,{root,dialogs});
+  backups=new BackupManager(store,{root,dialogs,igdb,keyVault:igdb?new BackupKeyVault(path.join(root,'backup-key.enc'),{crypt:igdb.vault.disk.crypt,secureAvailable:()=>igdb.vault.secureAvailable()}):null});
   const result=createServer(store,{igdb,backups,onPulse:()=>{}});server=result.server;
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve)});
   const origin='http://127.0.0.1:'+server.address().port;
@@ -64,19 +65,21 @@ async function start(){
         const tested=await contents.executeJavaScript(`(async()=>{
           const press=(key,ctrlKey=false,target=document.activeElement)=>target.dispatchEvent(new KeyboardEvent('keydown',{key,ctrlKey,bubbles:true,cancelable:true}));
           const check=(ok,label)=>{if(!ok)throw Error(label)};
-          press('n',true);check(document.querySelector('#onlineSearch'),'default add');press('Escape');
-          press(',',true);check(document.querySelector('#shortcutPanel'),'settings shortcut');
+          check(document.querySelector('.app-version')?.textContent==='v'+(await window.BacklogApi.state()).version,'package version visible');
+          check(!document.body.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true})),'browser context menu suppressed');
+          press('z',true,document.body);check(document.querySelector('#onlineSearch'),'default add');press('Escape');
+          press('c',true,document.body);check(document.querySelector('#shortcutPanel'),'settings shortcut');
           document.querySelector('[data-action="editShortcut"][data-value="add"]').click();
-          press('f',true);check(!document.querySelector('#shortcutError').hidden,'conflict rejected');press('g');
+          press('x',true,document.body);check(!document.querySelector('#shortcutError').hidden,'conflict rejected');press('g');
           for(let n=0;n<80&&!window.SimpleBacklogCanClose();n++)await new Promise(r=>setTimeout(r,50));
           check(window.SimpleBacklogCanClose(),'save completed');
           const state=await window.BacklogApi.state();check(state.shortcuts.add==='G','custom shortcut stored');
-          press('f',true);const search=document.querySelector('#librarySearch');check(document.activeElement===search,'library search focused');
+          press('x',true,document.body);const search=document.querySelector('#librarySearch');check(document.activeElement===search,'library search focused');
           press('g',false,search);check(!document.querySelector('#onlineSearch'),'typing protected');
           search.blur();press('g',false,document.body);check(document.querySelector('#onlineSearch'),'custom add');press('Escape');
-          press(',',true);document.querySelector('[data-action="resetShortcuts"]').click();
+          press('c',true,document.body);document.querySelector('[data-action="resetShortcuts"]').click();
           for(let n=0;n<80&&!window.SimpleBacklogCanClose();n++)await new Promise(r=>setTimeout(r,50));
-          check((await window.BacklogApi.state()).shortcuts.add==='Ctrl+N','defaults restored');
+          check((await window.BacklogApi.state()).shortcuts.add==='Ctrl+Z','defaults restored');
           document.querySelector('[data-action="nav"][data-value="stats"]').click();
           const monthYear=document.querySelector('#monthlyYear');check(monthYear,'monthly year selector');
           monthYear.value='2024';monthYear.dispatchEvent(new Event('change',{bubbles:true}));

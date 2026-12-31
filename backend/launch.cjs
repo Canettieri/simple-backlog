@@ -8,6 +8,7 @@ const {createServer}=require('./server.cjs');
 const {CredentialVault}=require('./credentials.cjs');
 const {IgdbClient}=require('./igdb.cjs');
 const {BackupManager}=require('./backup.cjs');
+const {BackupKeyVault}=require('./backup-credentials.cjs');
 const {BrowserSession}=require('./session.cjs');
 const dialogs=require('./dialogs.cjs');
 const demo=!process.argv.includes('--real');
@@ -64,7 +65,7 @@ try{
   log('Service starting.');
   store=new LibraryStore(path.join(mode,'biblioteca.sqlite'),{demo});
   const igdb=demo?null:new IgdbClient({vault:new CredentialVault(path.join(mode,'igdb.credentials.enc')),coverDir:path.join(mode,'covers')});
-  backups=new BackupManager(store,{root:mode,dialogs});
+  backups=new BackupManager(store,{root:mode,dialogs,igdb,keyVault:igdb?new BackupKeyVault(path.join(mode,'backup-key.enc')):null});
   const result=createServer(store,{igdb,backups,onPulse:()=>{if(session.lastSeen===null)log('Interface connected.');session.pulse()}});
   server=result.server;
   const edgePaths=[process.env.EDGE_PATH,path.join(process.env['ProgramFiles(x86)']||'C:\\Program Files (x86)','Microsoft','Edge','Application','msedge.exe'),path.join(process.env.ProgramFiles||'C:\\Program Files','Microsoft','Edge','Application','msedge.exe')].filter(Boolean);

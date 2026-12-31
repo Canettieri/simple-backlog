@@ -2,7 +2,7 @@
   <img src="app/assets/app-icon.png" alt="Logotipo do Simple Backlog" width="100">
   <h1>Simple Backlog</h1>
   <p>Sua biblioteca de jogos. Seu histórico. No seu computador.</p>
-  <p><strong>Windows x64 · Linux x64 (em teste)</strong> · Portátil · Prévia em desenvolvimento · <a href="LICENSE">GPL v3.0</a></p>
+  <p><strong>Windows x64 · Linux x64 (em teste)</strong> · Portátil · Versão 0.2.0 · <a href="LICENSE">GPL v3.0</a></p>
   <p><a href="https://github.com/Canettieri/simple-backlog/releases"><strong>Baixar Simple Backlog</strong></a> · <a href="README.en.md">English</a> · <a href="CHANGELOG.md">Histórico de versões</a></p>
 </div>
 
@@ -24,7 +24,7 @@ Não é necessário ter uma conta do Simple Backlog. A biblioteca fica no seu co
 - **Sorteio:** escolha aleatoriamente um dos jogos que pretende jogar.
 - **Estatísticas:** acompanhe conclusões, avaliações e outros indicadores da sua biblioteca.
 - **Backup e lixeira:** backups automáticos, exportação, restauração e recuperação de jogos removidos.
-- **Atalhos de teclado:** Ctrl+N para adicionar jogos, Ctrl+F para pesquisar e Ctrl+, para abrir configurações. Personalize em Configurações → Atalhos de teclado.
+- **Atalhos de teclado:** Ctrl+Z para adicionar jogos, Ctrl+X para pesquisar, Ctrl+C para abrir configurações e Ctrl+V para abrir ou fechar os filtros. Essas combinações preservam suas funções originais em campos de texto. Personalize em Configurações → Atalhos de teclado.
 - **Idiomas:** português do Brasil e inglês. Os metadados são exibidos conforme disponibilizados pela fonte.
 
 O Simple Backlog não é uma loja ou um launcher. Não instala nem executa jogos, não oferece wishlist de compras e não importa bibliotecas de outros serviços.
@@ -38,15 +38,15 @@ O Simple Backlog não é uma loja ou um launcher. Não instala nem executa jogos
 3. Extraia todo o conteúdo para uma pasta de sua preferência.
 4. Abra **Simple Backlog.exe**.
 
-O Node.js já está incluído no pacote. O aplicativo usa o Microsoft WebView2 Runtime em uma janela própria. Se o componente estiver ausente, o aplicativo oferece a opção de abrir o [site oficial da Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/) para instalá-lo. Nenhum componente é instalado automaticamente. A versão atual é uma prévia sem assinatura digital. O arquivo `.sha256` disponibilizado na release permite conferir a integridade do ZIP.
+O Node.js já está incluído no pacote. O aplicativo usa o Microsoft WebView2 Runtime em uma janela própria. Se o componente estiver ausente, o aplicativo oferece a opção de abrir o [site oficial da Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/) para instalá-lo. Nenhum componente é instalado automaticamente. O aplicativo ainda não possui assinatura digital. O arquivo `.sha256` disponibilizado na release permite conferir a integridade do ZIP.
 
-### Linux x64 (prévia)
+### Linux x64 (em teste)
 
 Na versão com suporte a Linux, baixe o AppImage, torne-o executável (`chmod +x SimpleBacklog-*-linux-x64.AppImage`) e execute-o. Como alternativa, extraia o TAR.GZ completo e execute `./AppRun` dentro da pasta. O Electron inclui o motor de renderização e o Node.js; não é necessário instalar WebView2. Algumas distribuições exigem bibliotecas gráficas ou FUSE.
 
 No NixOS, use `nix-shell -p appimage-run` e depois `appimage-run ./SimpleBacklog-<versão>-linux-x64.AppImage` (substitua `<versão>` pela versão baixada). Veja a [documentação do NixOS](https://wiki.nixos.org/wiki/AppImage).
 
-A biblioteca Linux fica em `$XDG_DATA_HOME/Simple Backlog` ou `~/.local/share/Simple Backlog`. A credencial da IGDB é protegida pelo chaveiro do Linux quando disponível; caso contrário, permanece somente em memória durante a sessão. O backup do Simple Backlog é compatível entre os sistemas e não inclui credenciais.
+A biblioteca Linux fica em `$XDG_DATA_HOME/Simple Backlog` ou `~/.local/share/Simple Backlog`. A credencial da IGDB é protegida pelo chaveiro do Linux quando disponível; caso contrário, permanece somente em memória durante a sessão. O backup do Simple Backlog é compatível entre os sistemas. Por padrão, não inclui credenciais; a inclusão opcional é protegida por senha. Sem chaveiro seguro, a chave de backup é mantida apenas durante a sessão.
 
 ### Configurar a pesquisa de jogos
 
@@ -74,9 +74,9 @@ O armazenamento fica em `%LOCALAPPDATA%\Simple Backlog\`, fora da pasta do progr
 - Backup automático diário quando houver alterações, com retenção e pasta configuráveis.
 - Exportação e restauração de backups do próprio aplicativo.
 - Backup de segurança antes de substituir a biblioteca na restauração.
-- Credenciais da IGDB excluídas dos backups: configure-as novamente em outro computador.
+- Credenciais da IGDB excluídas por padrão. Em Configurações → Dados e backups, é possível incluí-las separadamente nos backups manuais e automáticos, protegidas por uma senha de pelo menos 12 caracteres, e restaurá-las em outro computador. Guarde essa senha: não há recuperação de senha perdida. A biblioteca pode ser restaurada sem as credenciais.
 
-Os backups não são criptografados; guarde-os em um local de confiança.
+Somente as credenciais opcionais são criptografadas; os dados da biblioteca e as capas não são. Guarde os backups em um local de confiança.
 
 ## Desenvolvimento
 
@@ -86,7 +86,7 @@ O código, os testes, a compilação local e o processo de publicação estão d
 
 ## Estado do projeto
 
-O Simple Backlog está em fase de prévia. A interface atual usa tema escuro; o tema claro e outras melhorias estão planejados. Alguns fluxos, especialmente o uso offline em diferentes computadores e o comportamento da janela do Windows, ainda precisam de validação mais ampla.
+O Simple Backlog chegou à versão pública 0.2.0. A interface tem temas escuro e claro, selecionáveis nas configurações. Alguns fluxos, especialmente o uso offline em diferentes computadores e o comportamento da janela do Windows, ainda precisam de validação mais ampla.
 
 A integração IGDB depende da disponibilidade da API e dos termos do provedor. O modelo de credenciais individuais para distribuição geral ainda precisa de validação. Metadados e capas de jogos reais pertencem aos respectivos titulares; o Simple Backlog não é afiliado à IGDB, à Twitch ou à Microsoft.
 

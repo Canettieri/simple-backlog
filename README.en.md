@@ -2,7 +2,7 @@
   <img src="app/assets/app-icon.png" alt="Simple Backlog logo" width="100">
   <h1>Simple Backlog</h1>
   <p>Your games. Your history. On your computer.</p>
-  <p><strong>Windows x64 · Linux x64 (testing)</strong> · Portable · Development preview · <a href="LICENSE">GPL v3.0</a></p>
+  <p><strong>Windows x64 · Linux x64 (testing)</strong> · Portable · Version 0.2.0 · <a href="LICENSE">GPL v3.0</a></p>
   <p><a href="https://github.com/Canettieri/simple-backlog/releases"><strong>Download Simple Backlog</strong></a> · <a href="README.md">Português do Brasil</a> · <a href="CHANGELOG.md">Changelog</a></p>
 </div>
 
@@ -24,7 +24,7 @@ No Simple Backlog account is required. Your library stays on your computer witho
 - Randomly pick a game from your next-to-play list.
 - View personal library statistics.
 - Back up and restore your data, or recover deleted games from the trash.
-- Customize keyboard shortcuts in Settings: Ctrl+N to add games, Ctrl+F to search, and Ctrl+, to open settings by default.
+- Customize keyboard shortcuts in Settings: Ctrl+Z to add games, Ctrl+X to search, Ctrl+C to open settings, and Ctrl+V to toggle filters by default. These combinations retain their normal function in text fields.
 - Use the interface in Brazilian Portuguese or English. Game metadata is displayed as provided by the source.
 
 Simple Backlog is not a game launcher or store. It does not install or run games, maintain purchase wishlists, or import other services' libraries.
@@ -38,15 +38,15 @@ Simple Backlog is not a game launcher or store. It does not install or run games
 3. Extract the entire archive to a folder of your choice.
 4. Run **Simple Backlog.exe**.
 
-Node.js is bundled. The app uses Microsoft WebView2 Runtime in its own window. If the component is missing, the app offers to open the [official Microsoft website](https://developer.microsoft.com/microsoft-edge/webview2/) to install it. No component is installed automatically. Current preview builds are not digitally signed. Each release includes a `.sha256` file to verify the ZIP's integrity.
+Node.js is bundled. The app uses Microsoft WebView2 Runtime in its own window. If the component is missing, the app offers to open the [official Microsoft website](https://developer.microsoft.com/microsoft-edge/webview2/) to install it. No component is installed automatically. The app is not digitally signed yet. Each release includes a `.sha256` file to verify the ZIP's integrity.
 
-### Linux x64 (preview)
+### Linux x64 (testing)
 
 For a release supporting Linux, download the AppImage, make it executable (`chmod +x SimpleBacklog-*-linux-x64.AppImage`), and run it. Alternatively, extract the entire TAR.GZ and launch `./AppRun` from the extracted folder. Electron includes its rendering engine and Node.js; WebView2 is not needed. Some distributions may require desktop libraries or FUSE.
 
 On NixOS, run `nix-shell -p appimage-run` followed by `appimage-run ./SimpleBacklog-<version>-linux-x64.AppImage` (replace `<version>` with the downloaded version). See the [NixOS documentation](https://wiki.nixos.org/wiki/AppImage).
 
-The Linux library is stored in `$XDG_DATA_HOME/Simple Backlog` or `~/.local/share/Simple Backlog`. IGDB credentials use the desktop keyring if available, otherwise remain in memory for the current session. Simple Backlog backups work across both systems and exclude credentials.
+The Linux library is stored in `$XDG_DATA_HOME/Simple Backlog` or `~/.local/share/Simple Backlog`. IGDB credentials use the desktop keyring if available, otherwise remain in memory for the current session. Simple Backlog backups work across both systems and exclude credentials by default. Optional credential inclusion is password-protected; without a secure keyring, the backup key is retained only for the current session.
 
 ### Configure game search
 
@@ -69,13 +69,13 @@ Your library, ratings, notes, history, and cached covers are stored locally in `
 
 Move your library to another computer by exporting and restoring a `.slbbackup` file through **Settings → Data and backups**. Automatic daily backups run when data has changed, with configurable retention and destination. Restoration creates a safety backup before replacing the current library.
 
-IGDB credentials are excluded from backups and must be configured again on another computer. Backups are not encrypted, so keep them in a trusted location.
+IGDB credentials are excluded by default. In Settings → Data and backups, you can opt in separately for manual and automatic backups, using a password of at least 12 characters. Restore credentials on another computer with that password, or restore only the library. Lost passwords cannot be recovered. Only the credentials are encrypted; library data and covers are not, so keep backups in a trusted location.
 
 ## Development and project status
 
 The app uses HTML, CSS, JavaScript, Node.js 24, SQLite, C#/.NET Framework, Windows Forms, and WebView2. See the [development guide (Portuguese)](docs/DEVELOPMENT.md) and [changelog](CHANGELOG.md).
 
-Simple Backlog is a development preview. Dark mode is available today; light mode is planned. Broader Windows and offline testing is still needed. The IGDB integration depends on API availability and provider terms, and the individual-credentials model still needs validation for general distribution. Third-party game metadata and covers belong to their respective owners. Simple Backlog is not affiliated with IGDB, Twitch, or Microsoft.
+Simple Backlog has reached public version 0.2.0. Dark and light themes are available in Settings. Broader Windows and offline testing is still needed. The IGDB integration depends on API availability and provider terms, and the individual-credentials model still needs validation for general distribution. Third-party game metadata and covers belong to their respective owners. Simple Backlog is not affiliated with IGDB, Twitch, or Microsoft.
 
 Report bugs and suggestions through [GitHub Issues](https://github.com/Canettieri/simple-backlog/issues). Include the app version and reproduction steps, but never credentials, personal library data, or backups.
 ## License

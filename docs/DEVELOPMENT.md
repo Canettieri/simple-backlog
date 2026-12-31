@@ -57,7 +57,7 @@ git tag v0.1.7-preview
 git push origin v0.1.7-preview
 ```
 
-Tags com sufixo `alpha`, `beta`, `rc` ou `preview` são publicadas como pré-releases. Mantenha o changelog e a versão local atualizados a cada lançamento. O workflow também admite execução manual em **Actions → Release Windows x64 → Run workflow**, na branch `main`, informando uma nova tag.
+Tags com sufixo `alpha`, `beta`, `rc` ou `preview` são publicadas como pré-releases. Mantenha o changelog e a versão local atualizados a cada lançamento. O workflow também admite execução manual em **Actions → Release Windows and Linux x64 → Run workflow**, na branch `main`, informando uma nova tag.
 
 ## Armazenamento e privacidade
 
@@ -65,7 +65,7 @@ O serviço HTTP permanece no loopback, protegido por token de sessão e controle
 
 Não envie bancos de dados, capas reais em cache, credenciais, backups, logs ou pacotes compilados ao repositório. Dados de teste fictícios são mantidos separadamente.
 
-O arquivo `.slbbackup` utiliza verificações de integridade SHA-256, mas não é criptografado. A restauração valida o conteúdo e cria uma cópia de segurança antes da substituição da biblioteca.
+O arquivo `.slbbackup` utiliza verificações de integridade SHA-256. A biblioteca e as capas não são criptografadas; as credenciais IGDB, quando incluídas opcionalmente, são protegidas por senha e criptografia. A restauração valida o conteúdo e cria uma cópia de segurança antes da substituição da biblioteca.
 ## Licença e distribuição
 
 O código original é licenciado sob GPL-3.0-only, com uma permissão adicional específica para o WebView2, nos termos da seção 7 da GPL v3. Consulte `LICENSE` e `NOTICE.md` (incluindo a exceção, os termos da identidade visual e os avisos de dependências).
