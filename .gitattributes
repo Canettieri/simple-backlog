@@ -1,3 +1,19 @@
+# Normalize text in Git to LF; use LF in working copies by default.
+* text=auto eol=lf
+
+# Windows batch scripts use CRLF in the working copy.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Preserve the exact upstream license bytes for checksum validation.
 packaging/licenses/NODE-LICENSE.txt -text
+
+# Shell entry points must have LF on Linux.
 *.sh text eol=lf
 packaging/linux/AppRun text eol=lf
+
+# Binary assets are never converted.
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.ico -text
