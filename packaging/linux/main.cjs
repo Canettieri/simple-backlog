@@ -76,9 +76,15 @@ async function start(){
           search.blur();press('g',false,document.body);check(document.querySelector('#onlineSearch'),'custom add');press('Escape');
           press(',',true);document.querySelector('[data-action="resetShortcuts"]').click();
           for(let n=0;n<80&&!window.SimpleBacklogCanClose();n++)await new Promise(r=>setTimeout(r,50));
-          check((await window.BacklogApi.state()).shortcuts.add==='Ctrl+N','defaults restored');return true;
+          check((await window.BacklogApi.state()).shortcuts.add==='Ctrl+N','defaults restored');
+          document.querySelector('[data-action="nav"][data-value="stats"]').click();
+          const monthYear=document.querySelector('#monthlyYear');check(monthYear,'monthly year selector');
+          monthYear.value='2024';monthYear.dispatchEvent(new Event('change',{bubbles:true}));
+          check(document.querySelectorAll('[data-month]').length===12,'twelve month columns');
+          const expected=state.games.filter(g=>!g.trash).flatMap(g=>g.history).filter(h=>h.date?.startsWith('2024-')).length;
+          check(Number(document.querySelector('[data-month-total]').dataset.monthTotal)===expected,'monthly history count');return true;
         })()`);
-        assert.equal(tested,true);console.log('Linux Electron, SQLite, shortcuts and UI self-test: OK');await finish(0);return
+        assert.equal(tested,true);console.log('Linux Electron, SQLite, shortcuts, monthly statistics and UI self-test: OK');await finish(0);return
       }
       await new Promise(r=>setTimeout(r,250));
     }

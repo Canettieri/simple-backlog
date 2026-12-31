@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 0.1.10 (em desenvolvimento)
+- Gráfico de conclusões por mês com seletor de ano e contagem de todas as conclusões do histórico, incluindo repetidas.
+- Conclusões com apenas o ano informado continuam no gráfico anual; anos históricos com registros também ficam disponíveis.
+
 ## 0.1.9 - 31/12/2026
 - Ícones de Configurações e Jogando redesenhados, com traços mais uniformes e legíveis.
 - Atalhos de teclado personalizáveis para adicionar jogos, pesquisar a biblioteca e abrir configurações (Ctrl+N, Ctrl+F e Ctrl+, por padrão).
