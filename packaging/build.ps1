@@ -2,7 +2,8 @@ param(
   [string]$NodePath = 'C:\Program Files\nodejs\node.exe',
   [string]$Version,
   [string]$OutputDirectory,
-  [string]$SdkPackage
+  [string]$SdkPackage,
+  [string]$SourceCommit
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
@@ -46,7 +47,15 @@ try {
     [IO.Compression.ZipFileExtensions]::ExtractToFile($item, (Join-Path $release $sdkFiles[$entry]))
   }
 } finally { $sdk.Dispose() }
-$readme = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'LEIA-ME.txt') -Raw -Encoding UTF8).Replace('@VERSION@', $Version)
+foreach ($document in 'LICENSE','NOTICE.md') {
+  Copy-Item -LiteralPath (Join-Path $root $document) -Destination (Join-Path $release $document)
+}
+$sourceUrl = 'https://github.com/Canettieri/simple-backlog'
+if ($SourceCommit) {
+  if ($SourceCommit -cnotmatch '^[a-f0-9]{40}$') { throw 'SourceCommit must be a full Git commit SHA.' }
+  $sourceUrl = "https://github.com/Canettieri/simple-backlog/archive/$SourceCommit.zip"
+}
+$readme = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'LEIA-ME.txt') -Raw -Encoding UTF8).Replace('@VERSION@', $Version).Replace('@SOURCE_URL@', $sourceUrl)
 [IO.File]::WriteAllText((Join-Path $release 'LEIA-ME.txt'), $readme, [Text.UTF8Encoding]::new($false))
 $exe = Join-Path $release 'Simple Backlog.exe'
 $icon = Join-Path $PSScriptRoot 'SimpleBacklog.ico'

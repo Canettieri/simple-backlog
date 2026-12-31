@@ -24,3 +24,11 @@ Links oficiais da IGDB e Twitch abrem o navegador apenas quando clicados.
 
 Esta é uma compilação, ainda não assinada digitalmente.
 As licenças de Node.js e WebView2 SDK estão na pasta licenses.
+LICENÇA / LICENSE
+Copyright (c) 2026 Paulo Canettieri.
+Código original / Original code: GNU GPL v3.0 only (GPL-3.0-only).
+Consulte / See LICENSE e/and NOTICE.md para detalhes / for details.
+Código-fonte correspondente (release oficial) / Corresponding source (official release):
+@SOURCE_URL@
+Compilações locais podem conter alterações não publicadas no repositório.
+Local builds may include unpublished changes from the local source tree.

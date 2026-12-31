@@ -73,7 +73,7 @@ jobs:
       - name: Compile and verify portable package
         shell: pwsh
         run: |
-          ./packaging/build.ps1 -NodePath $env:NODE_EXE -SdkPackage $env:WEBVIEW_SDK -Version $env:RELEASE_VERSION
+          ./packaging/build.ps1 -NodePath $env:NODE_EXE -SdkPackage $env:WEBVIEW_SDK -Version $env:RELEASE_VERSION -SourceCommit $env:RELEASE_COMMIT
 
       - name: Publish release
         shell: pwsh
@@ -84,7 +84,7 @@ jobs:
           $checksum = "$zip.sha256"
           if (!(Test-Path -LiteralPath $zip) -or !(Test-Path -LiteralPath $checksum)) { throw 'Release assets missing.' }
           $title = "Simple Backlog $env:RELEASE_TAG - Windows x64"
-          $notes = 'Extraia o ZIP completo e abra Simple Backlog.exe. O Node.js esta incluido. Requer WebView2 Runtime. O arquivo .sha256 permite verificar a integridade. Aplicativo ainda nao assinado digitalmente. Consulte CHANGELOG.md para as alteracoes.'
+          $notes = "Extraia o ZIP completo e abra Simple Backlog.exe. O Node.js esta incluido. Requer WebView2 Runtime. O arquivo .sha256 permite verificar a integridade. Aplicativo ainda nao assinado digitalmente. Codigo original sob GPL-3.0-only; consulte LICENSE e NOTICE.md. Codigo-fonte correspondente: https://github.com/$env:GITHUB_REPOSITORY/archive/$env:RELEASE_COMMIT.zip . Consulte CHANGELOG.md para as alteracoes."
           $params = @('release','create',$env:RELEASE_TAG,$zip,$checksum,'--title',$title,'--notes',$notes,'--generate-notes','--repo',$env:GITHUB_REPOSITORY)
           if ($env:GITHUB_EVENT_NAME -eq 'push') { $params += '--verify-tag' }
           else { $params += @('--target',$env:RELEASE_COMMIT) }

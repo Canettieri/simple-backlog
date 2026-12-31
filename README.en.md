@@ -2,7 +2,7 @@
   <img src="app/assets/app-icon.png" alt="Simple Backlog logo" width="100">
   <h1>Simple Backlog</h1>
   <p>Your games. Your history. On your computer.</p>
-  <p><strong>Windows x64</strong> · Portable · Development preview</p>
+  <p><strong>Windows x64</strong> · Portable · Development preview · <a href="LICENSE">GPL v3.0</a></p>
   <p><a href="https://github.com/Canettieri/simple-backlog/releases"><strong>Download Simple Backlog</strong></a> · <a href="README.md">Português do Brasil</a> · <a href="CHANGELOG.md">Changelog</a></p>
 </div>
 
@@ -67,3 +67,10 @@ The app uses HTML, CSS, JavaScript, Node.js 24, SQLite, C#/.NET Framework, Windo
 Simple Backlog is a development preview. Dark mode is available today; light mode is planned. Broader Windows and offline testing is still needed. The IGDB integration depends on API availability and provider terms, and the individual-credentials model still needs validation for general distribution. Third-party game metadata and covers belong to their respective owners. Simple Backlog is not affiliated with IGDB, Twitch, or Microsoft.
 
 Report bugs and suggestions through [GitHub Issues](https://github.com/Canettieri/simple-backlog/issues). Include the app version and reproduction steps, but never credentials, personal library data, or backups.
+## License
+
+The original Simple Backlog code is available under the [GNU General Public License v3.0 (GPL-3.0-only)](LICENSE), without warranty. You may use, study, modify, and redistribute the code under its terms. Distributed derivatives must comply with the GPL, including providing corresponding source.
+
+The Simple Backlog name and logo identify the original project and are not licensed for branding modified versions. See [NOTICE.md](NOTICE.md) for copyright, project identity, and third-party license notices. These notices do not restrict the freedoms granted to the code under the GPL.
+
+Future portable packages include the license, notices, and a reference to their corresponding source.

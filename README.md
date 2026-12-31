@@ -2,7 +2,7 @@
   <img src="app/assets/app-icon.png" alt="Logotipo do Simple Backlog" width="100">
   <h1>Simple Backlog</h1>
   <p>Sua biblioteca de jogos. Seu histórico. No seu computador.</p>
-  <p><strong>Windows x64</strong> · Portátil · Prévia em desenvolvimento</p>
+  <p><strong>Windows x64</strong> · Portátil · Prévia em desenvolvimento · <a href="LICENSE">GPL v3.0</a></p>
   <p><a href="https://github.com/Canettieri/simple-backlog/releases"><strong>Baixar Simple Backlog</strong></a> · <a href="README.en.md">English</a> · <a href="CHANGELOG.md">Histórico de versões</a></p>
 </div>
 
@@ -82,3 +82,10 @@ A integração IGDB depende da disponibilidade da API e dos termos do provedor. 
 ## Feedback
 
 Encontrou um erro ou tem uma sugestão? Use as [Issues do GitHub](https://github.com/Canettieri/simple-backlog/issues). Informe a versão do aplicativo, o contexto e os passos para reproduzir o problema. Não inclua suas credenciais, dados da biblioteca ou backups ao abrir uma issue.
+## Licença
+
+O código original do Simple Backlog está disponível sob a [GNU General Public License v3.0 (GPL-3.0-only)](LICENSE), sem garantia. É permitido utilizar, estudar, modificar e redistribuir o código nos termos da GPL. Versões derivadas distribuídas devem respeitar suas condições, inclusive a disponibilização do código-fonte correspondente.
+
+O nome e o logotipo identificam o projeto original e não são liberados para a identidade visual de versões modificadas. Consulte [NOTICE.md](NOTICE.md) para os avisos de autoria, a política de marca e as licenças das dependências. Esses avisos não limitam as liberdades concedidas ao código pela GPL.
+
+O ZIP das próximas versões incluirá a licença, os avisos de terceiros e uma referência ao código-fonte correspondente.

@@ -63,3 +63,10 @@ O serviço HTTP permanece no loopback, protegido por token de sessão e controle
 Não envie bancos de dados, capas reais em cache, credenciais, backups, logs ou pacotes compilados ao repositório. Dados de teste fictícios são mantidos separadamente.
 
 O arquivo `.slbbackup` utiliza verificações de integridade SHA-256, mas não é criptografado. A restauração valida o conteúdo e cria uma cópia de segurança antes da substituição da biblioteca.
+## Licença e distribuição
+
+O código original é licenciado sob GPL-3.0-only. Consulte `LICENSE` e `NOTICE.md` (incluindo os termos da identidade visual e os avisos de dependências).
+
+O script de compilação inclui esses documentos no pacote e os registra no manifesto de integridade. Nas compilações do GitHub Actions, `-SourceCommit` informa o commit exato usado para a release; o leia-me do ZIP e as notas da release apontam para o arquivo de código-fonte correspondente. O GitHub também gera seus próprios arquivos de código-fonte por tag.
+
+As licenças originais do Node.js e do WebView2 SDK continuam separadas. Não inclua credenciais nem capas reais de jogos na distribuição.
