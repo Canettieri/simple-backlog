@@ -1,6 +1,6 @@
 # Histórico de versões
 
-## 0.1.8 (em desenvolvimento)
+## 0.1.8 - 31/12/2026
 - Launcher Linux x64 baseado em Electron, com AppImage e TAR.GZ e os mesmos dados, interface e funcionalidades do Windows.
 - Credenciais IGDB protegidas pelo chaveiro do Linux quando disponível, ou mantidas apenas durante a sessão.
 - Diálogos nativos de backup no Linux e instruções de execução no NixOS.
