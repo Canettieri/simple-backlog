@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 0.1.8 (em desenvolvimento)
+- Launcher Linux x64 baseado em Electron, com AppImage e TAR.GZ e os mesmos dados, interface e funcionalidades do Windows.
+- Credenciais IGDB protegidas pelo chaveiro do Linux quando disponível, ou mantidas apenas durante a sessão.
+- Diálogos nativos de backup no Linux e instruções de execução no NixOS.
+- Compilação e testes Linux integrados ao GitHub Actions; publicação conjunta com o pacote do Windows.
+
 ## 0.1.7 - 31/12/2026
 - Ao marcar um jogo como finalizado ou adicioná-lo com esse status, confirme a data de hoje ou escolha outra data antes de salvar.
 - O horário e a plataforma são opcionais. Também é possível informar apenas o ano da conclusão, caso não se lembre da data exata.

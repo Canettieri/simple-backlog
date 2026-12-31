@@ -2,7 +2,7 @@
   <img src="app/assets/app-icon.png" alt="Logotipo do Simple Backlog" width="100">
   <h1>Simple Backlog</h1>
   <p>Sua biblioteca de jogos. Seu histórico. No seu computador.</p>
-  <p><strong>Windows x64</strong> · Portátil · Prévia em desenvolvimento · <a href="LICENSE">GPL v3.0</a></p>
+  <p><strong>Windows x64 · Linux x64 (em teste)</strong> · Portátil · Prévia em desenvolvimento · <a href="LICENSE">GPL v3.0</a></p>
   <p><a href="https://github.com/Canettieri/simple-backlog/releases"><strong>Baixar Simple Backlog</strong></a> · <a href="README.en.md">English</a> · <a href="CHANGELOG.md">Histórico de versões</a></p>
 </div>
 
@@ -30,12 +30,22 @@ O Simple Backlog não é uma loja ou um launcher. Não instala nem executa jogos
 
 ## Como baixar e usar
 
+### Windows
+
 1. Acesse a página de [Releases](https://github.com/Canettieri/simple-backlog/releases).
 2. Baixe o arquivo ZIP para Windows x64 de uma das versões disponíveis.
 3. Extraia todo o conteúdo para uma pasta de sua preferência.
 4. Abra **Simple Backlog.exe**.
 
 O Node.js já está incluído no pacote. O aplicativo usa o Microsoft WebView2 Runtime em uma janela própria. Se o componente estiver ausente, o aplicativo oferece a opção de abrir o [site oficial da Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/) para instalá-lo. Nenhum componente é instalado automaticamente. A versão atual é uma prévia sem assinatura digital. O arquivo `.sha256` disponibilizado na release permite conferir a integridade do ZIP.
+
+### Linux x64 (prévia)
+
+Na versão com suporte a Linux, baixe o AppImage, torne-o executável (`chmod +x SimpleBacklog-*-linux-x64.AppImage`) e execute-o. Como alternativa, extraia o TAR.GZ completo e execute `./AppRun` dentro da pasta. O Electron inclui o motor de renderização e o Node.js; não é necessário instalar WebView2. Algumas distribuições exigem bibliotecas gráficas ou FUSE.
+
+No NixOS, use `nix-shell -p appimage-run` e depois `appimage-run ./SimpleBacklog-<versão>-linux-x64.AppImage` (substitua `<versão>` pela versão baixada). Veja a [documentação do NixOS](https://wiki.nixos.org/wiki/AppImage).
+
+A biblioteca Linux fica em `$XDG_DATA_HOME/Simple Backlog` ou `~/.local/share/Simple Backlog`. A credencial da IGDB é protegida pelo chaveiro do Linux quando disponível; caso contrário, permanece somente em memória durante a sessão. O backup do Simple Backlog é compatível entre os sistemas e não inclui credenciais.
 
 ### Configurar a pesquisa de jogos
 

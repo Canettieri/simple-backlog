@@ -1,4 +1,4 @@
-name: Release Windows x64
+name: Release Windows and Linux x64
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Nova tag (ex.: v0.1.7-preview)'
+        description: 'Nova tag (ex.: v0.1.8-preview)'
         required: true
         type: string
 
@@ -19,7 +19,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  linux:
+    uses: ./.github/workflows/linux.yml
+    with:
+      version: ${{ inputs.tag && inputs.tag || github.ref_name }}
   release:
+    needs: linux
     runs-on: windows-2022
     timeout-minutes: 20
     steps:
@@ -75,6 +80,12 @@ jobs:
         run: |
           ./packaging/build.ps1 -NodePath $env:NODE_EXE -SdkPackage $env:WEBVIEW_SDK -Version $env:RELEASE_VERSION -SourceCommit $env:RELEASE_COMMIT
 
+      - name: Retrieve tested Linux packages
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: simple-backlog-linux-x64
+          path: dist
+
       - name: Publish release
         shell: pwsh
         env:
@@ -83,7 +94,10 @@ jobs:
           $zip = "dist/SimpleBacklog-$env:RELEASE_VERSION-win-x64.zip"
           $checksum = "$zip.sha256"
           if (!(Test-Path -LiteralPath $zip) -or !(Test-Path -LiteralPath $checksum)) { throw 'Release assets missing.' }
-          $title = "Simple Backlog $env:RELEASE_VERSION - Windows x64"
+          $linuxBase = "dist/SimpleBacklog-$env:RELEASE_VERSION-linux-x64"
+          $linuxAssets = @("$linuxBase.AppImage", "$linuxBase.AppImage.sha256", "$linuxBase.tar.gz", "$linuxBase.tar.gz.sha256")
+          foreach($asset in $linuxAssets) { if (!(Test-Path -LiteralPath $asset)) { throw "Linux asset missing: $asset" } }
+          $title = "Simple Backlog $env:RELEASE_VERSION - Windows e Linux x64"
           $version = ($env:RELEASE_VERSION -split '-')[0]
           $changelog = Get-Content -LiteralPath CHANGELOG.md -Raw -Encoding UTF8
           $pattern = '(?ms)^## ' + [regex]::Escape($version) + '(?:[ \t]+[^\r\n]*)?\r?\n(?<notes>.*?)(?=^## |\z)'
@@ -98,13 +112,15 @@ jobs:
 
           Extraia o ZIP completo e abra **Simple Backlog.exe**. O Node.js está incluído. Se o WebView2 Runtime estiver ausente, o aplicativo indicará como baixá-lo pelo site oficial da Microsoft.
 
+          No Linux, dê permissão de execução ao AppImage ou extraia o TAR.GZ e execute AppRun. No NixOS, utilize appimage-run. Consulte as instruções em README.md.
+
           O arquivo ``.sha256`` permite verificar a integridade do ZIP. O aplicativo ainda não é assinado digitalmente. Consulte LICENSE e NOTICE.md para as licenças.
 
           [Código-fonte correspondente](https://github.com/$env:GITHUB_REPOSITORY/archive/$env:RELEASE_COMMIT.zip)
           "@
           $notesFile = Join-Path $env:RUNNER_TEMP 'release-notes.md'
           [IO.File]::WriteAllText($notesFile, $notes, [Text.UTF8Encoding]::new($false))
-          $params = @('release','create',$env:RELEASE_TAG,$zip,$checksum,'--title',$title,'--notes-file',$notesFile,'--repo',$env:GITHUB_REPOSITORY)
+          $params = @('release','create',$env:RELEASE_TAG,$zip,$checksum) + $linuxAssets + @('--title',$title,'--notes-file',$notesFile,'--repo',$env:GITHUB_REPOSITORY)
           if ($env:GITHUB_EVENT_NAME -eq 'push') { $params += '--verify-tag' }
           else { $params += @('--target',$env:RELEASE_COMMIT) }
           if ($env:RELEASE_VERSION.Contains('-')) { $params += @('--prerelease','--latest=false') }

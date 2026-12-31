@@ -1,0 +1,75 @@
+'use strict';
+const {app,BrowserWindow,dialog,shell,safeStorage}=require('electron');
+const fs=require('node:fs');
+const os=require('node:os');
+const path=require('node:path');
+const assert=require('node:assert/strict');
+const {LibraryStore}=require('../../backend/store.cjs');
+const {createServer}=require('../../backend/server.cjs');
+const {IgdbClient}=require('../../backend/igdb.cjs');
+const {BackupManager}=require('../../backend/backup.cjs');
+const {LinuxCredentialVault}=require('./vault.cjs');
+
+const selfTest=process.argv.includes('--self-test');
+const demo=selfTest||process.argv.includes('--demo');
+const dataHome=process.env.XDG_DATA_HOME&&path.isAbsolute(process.env.XDG_DATA_HOME)?process.env.XDG_DATA_HOME:path.join(os.homedir(),'.local','share');
+const testRoot=selfTest?fs.mkdtempSync(path.join(os.tmpdir(),'simple-backlog-linux-test-')):null;
+const root=path.join(testRoot||path.join(dataHome,'Simple Backlog'),demo?'demo':'library');
+fs.mkdirSync(root,{recursive:true,mode:0o700});
+const profile=path.join(root,'electron-profile');fs.mkdirSync(profile,{recursive:true,mode:0o700});
+app.setPath('userData',profile);
+app.enableSandbox();
+
+let window,store,server,backups,closing=false,stopping,closed=false;
+const portuguese=()=>app.getLocale().toLowerCase().startsWith('pt');
+const bi=(pt,en)=>portuguese()?pt:en;
+const dialogs={
+  folder:async dir=>{const r=await dialog.showOpenDialog(window,{title:bi('Pasta de backup','Backup folder'),defaultPath:dir,properties:['openDirectory','createDirectory']});return r.canceled?null:r.filePaths[0]},
+  save:async(dir,name)=>{const r=await dialog.showSaveDialog(window,{title:bi('Exportar backup','Export backup'),defaultPath:path.join(dir,name),filters:[{name:'Simple Backlog Backup',extensions:['slbbackup']}]});if(r.canceled)return null;const target=r.filePath.toLowerCase().endsWith('.slbbackup')?r.filePath:r.filePath+'.slbbackup';if(target!==r.filePath&&fs.existsSync(target)){const answer=await dialog.showMessageBox(window,{type:'question',message:bi('O arquivo de backup já existe. Deseja substituí-lo?','The backup file already exists. Replace it?'),buttons:[bi('Cancelar','Cancel'),bi('Substituir','Replace')],defaultId:0,cancelId:0});if(answer.response!==1)return null}return target},
+  open:async dir=>{const r=await dialog.showOpenDialog(window,{title:bi('Restaurar backup','Restore backup'),defaultPath:dir,properties:['openFile'],filters:[{name:'Simple Backlog Backup',extensions:['slbbackup']}]});return r.canceled?null:r.filePaths[0]}
+};
+function approvedExternal(raw){try{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&((u.hostname==='www.igdb.com'&&u.pathname==='/')||(u.hostname==='dev.twitch.tv'&&/^\/console\/apps\/?$/.test(u.pathname)))}catch{return false}}
+async function stop(){
+  if(stopping)return stopping;
+  stopping=(async()=>{backups?.stop();await backups?.wait();if(server?.listening){const done=new Promise(resolve=>server.close(resolve));server.closeAllConnections();await done}store?.close();if(testRoot&&path.dirname(testRoot)===path.resolve(os.tmpdir())&&path.basename(testRoot).startsWith('simple-backlog-linux-test-')){try{fs.rmSync(testRoot,{recursive:true,force:true})}catch{}}})();return stopping;
+}
+async function finish(code){closed=true;try{await stop()}catch(e){console.error(e.message);code=1}if(window&&!window.isDestroyed())window.destroy();app.exit(code)}
+async function requestClose(event){if(closed)return;event.preventDefault();if(closing)return;closing=true;try{for(let i=0;i<16;i++){if(window.isDestroyed()||await window.webContents.executeJavaScript('typeof window.SimpleBacklogCanClose === "function" && window.SimpleBacklogCanClose()')){await finish(0);return}await new Promise(r=>setTimeout(r,250))}await dialog.showMessageBox(window,{type:'warning',message:bi('Ainda há alterações ou backups em andamento. Aguarde e tente fechar novamente.','Changes or backups are still pending. Wait and try closing again.')})}catch{await dialog.showMessageBox(window,{type:'warning',message:bi('Não foi possível confirmar o salvamento. A janela permanecerá aberta.','Could not verify that changes were saved. The window will remain open.')})}finally{closing=false}}
+async function start(){
+  store=new LibraryStore(path.join(root,'biblioteca.sqlite'),{demo});
+  const igdb=demo?null:new IgdbClient({vault:new LinuxCredentialVault(path.join(root,'igdb.credentials.enc'),safeStorage),coverDir:path.join(root,'covers')});
+  backups=new BackupManager(store,{root,dialogs});
+  const result=createServer(store,{igdb,backups,onPulse:()=>{}});server=result.server;
+  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve)});
+  const origin='http://127.0.0.1:'+server.address().port;
+  backups.start();
+  window=new BrowserWindow({width:1320,height:860,minWidth:850,minHeight:560,show:false,title:'Simple Backlog',backgroundColor:'#141a2a',icon:path.join(__dirname,'../../app/assets/app-icon.png'),autoHideMenuBar:true,webPreferences:{nodeIntegration:false,contextIsolation:true,sandbox:true,devTools:false,webSecurity:true}});
+  window.removeMenu();
+  const contents=window.webContents;
+  contents.session.setPermissionRequestHandler((_c,_permission,callback)=>callback(false));
+  contents.session.setPermissionCheckHandler(()=>false);
+  contents.session.webRequest.onBeforeRequest((details,callback)=>{let allowed=false;try{allowed=new URL(details.url).origin===origin}catch{}callback({cancel:!allowed})});
+  const internal=raw=>{try{return new URL(raw).origin===origin}catch{return false}};
+  contents.on('will-navigate',(event,url)=>{if(!internal(url))event.preventDefault()});
+  contents.on('will-redirect',(event,url)=>{if(!internal(url))event.preventDefault()});
+  contents.setWindowOpenHandler(({url})=>{if(approvedExternal(url))shell.openExternal(url).catch(()=>{});return{action:'deny'}});
+  contents.session.on('will-download',event=>event.preventDefault());
+  window.on('close',requestClose);
+  await window.loadURL(origin+'/#session='+result.token);
+  if(selfTest){
+    for(let i=0;i<80;i++){
+      const state=await contents.executeJavaScript('({games:document.querySelectorAll(".game").length,ready:typeof window.SimpleBacklogCanClose==="function",node:typeof window.require})');
+      if(state.games===10&&state.ready){assert.equal(state.node,'undefined');console.log('Linux Electron, SQLite and UI self-test: OK');await finish(0);return}
+      await new Promise(r=>setTimeout(r,250));
+    }
+    throw Error('Linux UI self-test timed out');
+  }
+  window.show();
+}
+if(!app.requestSingleInstanceLock()){app.exit(0)}else{
+  app.on('second-instance',()=>{if(window&&!window.isDestroyed()){if(window.isMinimized())window.restore();window.focus()}});
+  app.on('before-quit',e=>{if(!closed&&window&&!window.isDestroyed()){e.preventDefault();window.close()}});
+  app.on('window-all-closed',()=>{if(!closed)finish(0)});
+  process.on('SIGTERM',()=>finish(0));process.on('SIGINT',()=>finish(0));
+  app.whenReady().then(start).catch(async e=>{console.error('Simple Backlog: '+e.message);if(!selfTest)dialog.showErrorBox('Simple Backlog',e.message);await finish(1)});
+}

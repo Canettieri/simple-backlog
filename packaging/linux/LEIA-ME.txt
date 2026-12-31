@@ -1,0 +1,18 @@
+SIMPLE BACKLOG - Linux x86_64
+
+AppImage: chmod +x SimpleBacklog-*-linux-x64.AppImage; execute o arquivo.
+TAR.GZ: extraia toda a pasta e execute ./AppRun.
+Não é necessário instalar Node.js ou WebView2. O Chromium do Electron
+está incluído. Algumas distribuições exigem bibliotecas de desktop ou FUSE.
+
+NixOS: abra um ambiente com `nix-shell -p appimage-run` e execute
+`appimage-run ./SimpleBacklog-<versao>-linux-x64.AppImage`.
+Não desative a proteção sandbox do Electron para contornar erros.
+
+Dados: $XDG_DATA_HOME/Simple Backlog (ou ~/.local/share/Simple Backlog).
+A biblioteca real e a demonstração (--demo) são separadas.
+O backup .slbbackup funciona entre Windows e Linux; credenciais não o acompanham.
+O sistema precisa de um chaveiro seguro para persistir as credenciais IGDB.
+Se não houver, serão mantidas apenas em memória até fechar o aplicativo.
+
+See LICENSE, NOTICE.md and THIRD-PARTY-LINUX.txt for licenses and source links.

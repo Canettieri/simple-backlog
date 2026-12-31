@@ -2,7 +2,7 @@
   <img src="app/assets/app-icon.png" alt="Simple Backlog logo" width="100">
   <h1>Simple Backlog</h1>
   <p>Your games. Your history. On your computer.</p>
-  <p><strong>Windows x64</strong> · Portable · Development preview · <a href="LICENSE">GPL v3.0</a></p>
+  <p><strong>Windows x64 · Linux x64 (testing)</strong> · Portable · Development preview · <a href="LICENSE">GPL v3.0</a></p>
   <p><a href="https://github.com/Canettieri/simple-backlog/releases"><strong>Download Simple Backlog</strong></a> · <a href="README.md">Português do Brasil</a> · <a href="CHANGELOG.md">Changelog</a></p>
 </div>
 
@@ -30,12 +30,22 @@ Simple Backlog is not a game launcher or store. It does not install or run games
 
 ## Download and run
 
+### Windows
+
 1. Open [Releases](https://github.com/Canettieri/simple-backlog/releases).
 2. Download the Windows x64 ZIP package.
 3. Extract the entire archive to a folder of your choice.
 4. Run **Simple Backlog.exe**.
 
 Node.js is bundled. The app uses Microsoft WebView2 Runtime in its own window. If the component is missing, the app offers to open the [official Microsoft website](https://developer.microsoft.com/microsoft-edge/webview2/) to install it. No component is installed automatically. Current preview builds are not digitally signed. Each release includes a `.sha256` file to verify the ZIP's integrity.
+
+### Linux x64 (preview)
+
+For a release supporting Linux, download the AppImage, make it executable (`chmod +x SimpleBacklog-*-linux-x64.AppImage`), and run it. Alternatively, extract the entire TAR.GZ and launch `./AppRun` from the extracted folder. Electron includes its rendering engine and Node.js; WebView2 is not needed. Some distributions may require desktop libraries or FUSE.
+
+On NixOS, run `nix-shell -p appimage-run` followed by `appimage-run ./SimpleBacklog-<version>-linux-x64.AppImage` (replace `<version>` with the downloaded version). See the [NixOS documentation](https://wiki.nixos.org/wiki/AppImage).
+
+The Linux library is stored in `$XDG_DATA_HOME/Simple Backlog` or `~/.local/share/Simple Backlog`. IGDB credentials use the desktop keyring if available, otherwise remain in memory for the current session. Simple Backlog backups work across both systems and exclude credentials.
 
 ### Configure game search
 

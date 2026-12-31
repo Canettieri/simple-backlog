@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Simple Backlog
+Comment=Personal game library
+Exec=simple-backlog
+Icon=simple-backlog
+Terminal=false
+Categories=Game;Utility;

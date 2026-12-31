@@ -34,6 +34,9 @@ O script valida os checksums do Node.js, sua licença e o SDK, compila o launche
 
 ## Testes
 
+O launcher Linux está em `packaging/linux/`; o script `bash packaging/linux/build.sh` gera AppImage e TAR.GZ em um host Linux x86_64 com curl, jq, unzip, tar, Xvfb e bibliotecas de desktop instalados. As versões fixadas das dependências são baixadas de releases oficiais e conferidas pelos digests publicados no GitHub. Não é necessário instalar pacotes npm. O workflow `Build Linux x64` executa os testes e gera artefatos de teste sem publicar uma release. O workflow de release reúne os artefatos Linux com o ZIP Windows.
+
+
 Execute os testes do backend em Windows:
 
 ```powershell

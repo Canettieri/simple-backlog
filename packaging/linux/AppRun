@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+unset ELECTRON_RUN_AS_NODE NODE_OPTIONS NODE_PATH
+exec "$here/usr/lib/simple-backlog/electron" "$@"

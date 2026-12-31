@@ -26,7 +26,7 @@ test('active browser is not stopped when UI is temporarily idle',()=>{
 test('heartbeat is accessible only to the authenticated local interface',async()=>{
   const store=new LibraryStore(':memory:',{demo:true});let pulses=0;
   const {server,token}=createServer(store,{onPulse:()=>pulses++});
-  const socketPath='\\\\.\\pipe\\simple-backlog-session-'+process.pid;
+  const socketPath=process.platform==='win32'?'\\\\.\\pipe\\simple-backlog-session-'+process.pid:require('node:path').join(require('node:os').tmpdir(),'slb-'+process.pid+'-'+require('node:crypto').randomBytes(6).toString('hex')+'.sock');
   await new Promise((res,rej)=>{server.once('error',rej);server.listen(socketPath,res)});
   const req=(auth)=>new Promise((res,rej)=>{
     const r=http.request({socketPath,path:'/api/session/pulse',headers:{Host:'127.0.0.1',...(auth?{Authorization:'Bearer '+token}:{})}},x=>{x.resume();x.on('end',()=>res(x.statusCode))});r.on('error',rej);r.end();

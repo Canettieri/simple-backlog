@@ -1,1 +1,3 @@
 packaging/licenses/NODE-LICENSE.txt -text
+*.sh text eol=lf
+packaging/linux/AppRun text eol=lf

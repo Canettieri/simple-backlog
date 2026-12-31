@@ -1,0 +1,66 @@
+name: Build Linux x64
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'backend/**'
+      - 'packaging/linux/**'
+      - 'tests/**'
+      - '.github/workflows/linux.yml'
+      - 'VERSION'
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Select verified Node.js
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          name=node-v24.15.0-linux-x64
+          curl -fsSL --retry 3 "https://nodejs.org/dist/v24.15.0/$name.tar.xz" -o "$name.tar.xz"
+          curl -fsSL --retry 3 https://nodejs.org/dist/v24.15.0/SHASUMS256.txt -o node-shasums.txt
+          grep "  $name.tar.xz$" node-shasums.txt | sha256sum --check
+          tar -xf "$name.tar.xz"
+          echo "$RUNNER_TEMP/$name/bin" >> "$GITHUB_PATH"
+      - name: Backend tests (Linux)
+        run: node --test tests/*.test.cjs
+      - name: Install graphical test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y xvfb xauth libgtk-3-0t64 libnss3 libasound2t64 libgbm1 desktop-file-utils
+      - name: Build and validate Linux portable packages
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          version="${RELEASE_VERSION:-$(tr -d '\r\n' < VERSION)}"
+          version="${version#v}"
+          bash packaging/linux/build.sh "$version" "$GITHUB_SHA"
+      - name: Upload tested Linux packages
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: simple-backlog-linux-x64
+          path: |
+            dist/*-linux-x64.AppImage
+            dist/*-linux-x64.AppImage.sha256
+            dist/*-linux-x64.tar.gz
+            dist/*-linux-x64.tar.gz.sha256
+          if-no-files-found: error
+          retention-days: 14
