@@ -1,6 +1,6 @@
 # Simple Backlog
 
-## Versão portátil de teste — 0.1.2-preview (Windows x64)
+## Versão portátil de teste (Windows x64)
 
 A versão empacotada está em `dist/SimpleBacklog-0.1.6-preview-win-x64/`. Feche o aplicativo anterior e abra `Simple Backlog.exe` dentro dessa pasta. O ZIP de mesmo nome permite transportar o conjunto; extraia-o por inteiro. Não exige instalar Node.js e usa o WebView2 Runtime dentro de uma janela própria e componentes do Windows. A biblioteca permanece no perfil local da conta Windows e não é copiada para o pacote. Para transferência de dados, exporte e restaure um backup.
 
@@ -9,9 +9,9 @@ Compilação local reproduzível: `.\packaging\build.ps1 (PowerShell)` (em uma p
 
 ## Etapa atual: integração IGDB
 
-Feche a versão anterior e abra `Abrir Simple Backlog.cmd`. O atalho abre a versão portátil com Node.js incluído e WebView2 em janela própria, com serviço HTTP restrito ao computador (loopback e token de sessão). Os atalhos de desenvolvimento com Edge são mantidos separadamente.
+Feche a versão anterior e abra `Simple Backlog.exe` na pasta da versão em `dist/`. O atalho abre a versão portátil com Node.js incluído e WebView2 em janela própria, com serviço HTTP restrito ao computador (loopback e token de sessão). Os atalhos de desenvolvimento com Edge ficam em `scripts/`.
 
-A **biblioteca real começa vazia**. Os jogos fictícios e alterações da etapa anterior continuam no atalho `Abrir ambiente de teste.cmd`; o protótipo visual original permanece em `Abrir prototipo.cmd`.
+A **biblioteca real começa vazia**. Os jogos fictícios e alterações da etapa anterior continuam no atalho `scripts/Abrir ambiente de teste.cmd`; o protótipo visual original permanece em `prototype/index.html`.
 
 ## Configurar o acesso individual à IGDB
 
@@ -66,3 +66,20 @@ Versão 0.1.4: menu lateral retorna à cor original #151B27; coração de favori
 Versão 0.1.5: símbolo original de controle estilizado, usando azul-marinho, turquesa, creme, amarelo e coral. O mesmo desenho é usado no menu, favicon e ícone Windows em sete tamanhos. Sem alteração nos dados ou funcionalidades. 19 testes de backend e autoteste do pacote aprovados.
 
 Versão 0.1.6: mascote de controle sorridente aprovado por Paulo, sem sombra lateral, corpo branco-creme, direcional azul e três botões compactos amarelo, coral e turquesa. Exatamente a composição escolhida, com transparência e sete tamanhos de ícone Windows. Nenhuma alteração de dados ou funções. 19 testes backend e autoteste do pacote aprovados.
+
+## Publicação automática (GitHub Actions)
+
+O workflow `.github/workflows/release.yml` é executado quando uma tag de versão é enviada ao GitHub. Exemplos: `v0.1.6-preview`, `v0.2.0-beta.1`, `v1.0.0`. Ele baixa as dependências oficiais fixadas por checksum, executa todos os testes automatizados do backend, compila o pacote x64, executa o autoteste do executável e publica o ZIP e seu SHA-256. Tags com sufixo são pré-releases. O repositório e as releases continuam privados.
+
+Para publicar a partir de um clone Git atualizado:
+
+```powershell
+git tag v0.1.6-preview
+git push origin v0.1.6-preview
+```
+
+Também é possível iniciar o workflow em Actions > Release Windows x64 > Run workflow, selecionando main e informando uma nova tag. Nesse caso, a tag é criada na publicação, após a compilação e os testes.
+
+Para desenvolvimento local, `VERSION` define a versão padrão do pacote. O workflow utiliza a tag em vez desse valor. O comando `./packaging/build.ps1 -Version 0.2.0-beta.1` gera um pacote local com uma versão explícita. O diretório de destino pode ser alterado com `-OutputDirectory`. Os pacotes já existentes não são sobrescritos. A biblioteca do usuário e suas credenciais não integram o pacote.
+
+Os atalhos auxiliares de teste e desenvolvimento ficam em `scripts/`. Para abrir o protótipo, use `prototype/index.html`. Para usar a versão portátil, extraia o ZIP e abra o executável diretamente.

@@ -1,0 +1,93 @@
+name: Release Windows x64
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Nova tag (ex.: v0.1.6-preview)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Validate version
+        shell: pwsh
+        env:
+          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          if ($env:TAG -cnotmatch '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-(?:alpha|beta|rc|preview)(?:\.[0-9]+)?)?$') {
+            throw 'Invalid version tag.'
+          }
+          if ($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch' -and $env:GITHUB_REF -ne 'refs/heads/main') {
+            throw 'Manual releases must start from main.'
+          }
+          $commit = (git rev-parse HEAD).Trim()
+          $existing = git tag --list $env:TAG
+          if ($existing) {
+            $tagCommit = (git rev-parse ("refs/tags/" + $env:TAG + "^{commit}")).Trim()
+            if ($tagCommit -ne $commit) { throw 'Tag points to another commit.' }
+          }
+          "RELEASE_TAG=$env:TAG" >> $env:GITHUB_ENV
+          "RELEASE_VERSION=$($env:TAG.Substring(1))" >> $env:GITHUB_ENV
+          "RELEASE_COMMIT=$commit" >> $env:GITHUB_ENV
+
+      - name: Download verified build dependencies
+        shell: pwsh
+        run: |
+          $node = Join-Path $env:RUNNER_TEMP 'node.exe'
+          $sdk = Join-Path $env:RUNNER_TEMP 'microsoft.web.webview2.1.0.2903.40.nupkg'
+          Invoke-WebRequest -Uri 'https://nodejs.org/dist/v24.15.0/win-x64/node.exe' -OutFile $node
+          Invoke-WebRequest -Uri 'https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.2903.40/microsoft.web.webview2.1.0.2903.40.nupkg' -OutFile $sdk
+          if ((Get-FileHash $node -Algorithm SHA256).Hash -ne '3331E1FFE19874215472217C5E94F5A0C6D8E18C4AC7111D3937AA0AD5E9B4A5') { throw 'Node.js checksum mismatch.' }
+          if ((Get-FileHash $sdk -Algorithm SHA256).Hash -ne 'EF128016DD1E51C59178C827ED5B8AA3322C57AFA8675D930F8109505542AD74') { throw 'WebView2 SDK checksum mismatch.' }
+          "NODE_EXE=$node" >> $env:GITHUB_ENV
+          "WEBVIEW_SDK=$sdk" >> $env:GITHUB_ENV
+
+      - name: Run backend tests
+        shell: pwsh
+        run: |
+          $tests = @(Get-ChildItem -LiteralPath tests -Filter '*.test.cjs' | ForEach-Object FullName)
+          if (!$tests.Count) { throw 'No backend tests found.' }
+          & $env:NODE_EXE --test @tests
+          if ($LASTEXITCODE -ne 0) { throw 'Backend tests failed.' }
+
+      - name: Compile and verify portable package
+        shell: pwsh
+        run: |
+          ./packaging/build.ps1 -NodePath $env:NODE_EXE -SdkPackage $env:WEBVIEW_SDK -Version $env:RELEASE_VERSION
+
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $zip = "dist/SimpleBacklog-$env:RELEASE_VERSION-win-x64.zip"
+          $checksum = "$zip.sha256"
+          if (!(Test-Path -LiteralPath $zip) -or !(Test-Path -LiteralPath $checksum)) { throw 'Release assets missing.' }
+          $title = "Simple Backlog $env:RELEASE_TAG - Windows x64"
+          $notes = 'Extraia o ZIP completo e abra Simple Backlog.exe. O Node.js esta incluido. Requer WebView2 Runtime. O arquivo .sha256 permite verificar a integridade. Aplicativo ainda nao assinado digitalmente. Consulte CHANGELOG.md para as alteracoes.'
+          $params = @('release','create',$env:RELEASE_TAG,$zip,$checksum,'--title',$title,'--notes',$notes,'--generate-notes','--repo',$env:GITHUB_REPOSITORY)
+          if ($env:GITHUB_EVENT_NAME -eq 'push') { $params += '--verify-tag' }
+          else { $params += @('--target',$env:RELEASE_COMMIT) }
+          if ($env:RELEASE_VERSION.Contains('-')) { $params += @('--prerelease','--latest=false') }
+          & gh @params
+          if ($LASTEXITCODE -ne 0) { throw 'Release publication failed.' }

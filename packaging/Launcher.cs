@@ -14,8 +14,6 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyProduct("Simple Backlog")]
 [assembly: AssemblyDescription("Catálogo pessoal de jogos para Windows")]
 [assembly: AssemblyCompany("Cubo Mágiko")]
-[assembly: AssemblyVersion("0.1.6.0")]
-[assembly: AssemblyFileVersion("0.1.6.0")]
 
 internal static class Program
 {

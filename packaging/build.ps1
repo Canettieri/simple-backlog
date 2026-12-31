@@ -1,16 +1,23 @@
 param(
-  [string]$NodePath = 'C:\Program Files\nodejs\node.exe'
+  [string]$NodePath = 'C:\Program Files\nodejs\node.exe',
+  [string]$Version,
+  [string]$OutputDirectory,
+  [string]$SdkPackage
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
-$releaseName = 'SimpleBacklog-0.1.6-preview-win-x64'
-$dist = Join-Path $root 'dist'
+if (!$Version) { $Version = (Get-Content -LiteralPath (Join-Path $root 'VERSION') -Raw).Trim() }
+if ($Version -cnotmatch '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-(?:alpha|beta|rc|preview)(?:\.[0-9]+)?)?$') { throw 'Version must be X.Y.Z, optionally followed by -alpha, -beta, -rc or -preview and a number.' }
+$numericVersion = ($Version -split '-')[0]
+if (($numericVersion -split '\.' | Where-Object { [long]$_ -gt 65534 })) { throw 'Version exceeds Windows assembly limits.' }
+$releaseName = "SimpleBacklog-$Version-win-x64"
+$dist = if ($OutputDirectory) { [IO.Path]::GetFullPath($OutputDirectory) } else { Join-Path $root 'dist' }
 $release = Join-Path $dist $releaseName
 $zip = Join-Path $dist ($releaseName + '.zip')
 $runtimeHash = '3331E1FFE19874215472217C5E94F5A0C6D8E18C4AC7111D3937AA0AD5E9B4A5'
 $licenseHash = '4573185D56580DA2B890BA34A85A409257640F1C5632EADE4300137266194D18'
 $license = Join-Path $PSScriptRoot 'licenses\NODE-LICENSE.txt'
-$sdkPackage = Join-Path $root 'microsoft.web.webview2.1.0.2903.40.nupkg'
+if (!$SdkPackage) { $SdkPackage = Join-Path $root 'microsoft.web.webview2.1.0.2903.40.nupkg' }
 $sdkHash = 'EF128016DD1E51C59178C827ED5B8AA3322C57AFA8675D930F8109505542AD74'
 if ((Get-FileHash -LiteralPath $sdkPackage -Algorithm SHA256).Hash -ne $sdkHash) { throw 'Unexpected WebView2 SDK package checksum.' }
 $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
@@ -39,12 +46,24 @@ try {
     [IO.Compression.ZipFileExtensions]::ExtractToFile($item, (Join-Path $release $sdkFiles[$entry]))
   }
 } finally { $sdk.Dispose() }
-Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'LEIA-ME.txt') -Destination $release
+$readme = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'LEIA-ME.txt') -Raw -Encoding UTF8).Replace('@VERSION@', $Version)
+[IO.File]::WriteAllText((Join-Path $release 'LEIA-ME.txt'), $readme, [Text.UTF8Encoding]::new($false))
 $exe = Join-Path $release 'Simple Backlog.exe'
 $icon = Join-Path $PSScriptRoot 'SimpleBacklog.ico'
 $source = Join-Path $PSScriptRoot 'Launcher.cs'
-& $csc /nologo /target:winexe /platform:x64 /optimize+ /reference:System.Windows.Forms.dll /reference:System.Drawing.dll "/reference:$release\Microsoft.Web.WebView2.Core.dll" "/reference:$release\Microsoft.Web.WebView2.WinForms.dll" "/win32icon:$icon" "/out:$exe" $source
-if ($LASTEXITCODE -ne 0) { throw 'Launcher compilation failed.' }
+$assemblyInfo = Join-Path ([IO.Path]::GetTempPath()) ("SimpleBacklog-" + [guid]::NewGuid() + ".cs")
+try {
+  [IO.File]::WriteAllText($assemblyInfo, @"
+using System.Reflection;
+[assembly: AssemblyVersion("$numericVersion.0")]
+[assembly: AssemblyFileVersion("$numericVersion.0")]
+[assembly: AssemblyInformationalVersion("$Version")]
+"@, [Text.UTF8Encoding]::new($true))
+  & $csc /nologo /codepage:65001 /target:winexe /platform:x64 /optimize+ /reference:System.Windows.Forms.dll /reference:System.Drawing.dll "/reference:$release\Microsoft.Web.WebView2.Core.dll" "/reference:$release\Microsoft.Web.WebView2.WinForms.dll" "/win32icon:$icon" "/out:$exe" $source $assemblyInfo
+  if ($LASTEXITCODE -ne 0) { throw 'Launcher compilation failed.' }
+} finally {
+  if (Test-Path -LiteralPath $assemblyInfo) { Remove-Item -LiteralPath $assemblyInfo }
+}
 [IO.File]::WriteAllText((Join-Path $release 'Abrir ambiente de teste.cmd'),"@echo off`r`nstart `"`" `"%~dp0Simple Backlog.exe`" --demo`r`n",[Text.Encoding]::ASCII)
 $test=Start-Process -FilePath $exe -ArgumentList '--self-test' -WindowStyle Hidden -Wait -PassThru
 if($test.ExitCode -ne 0){throw "Portable self-test failed: $($test.ExitCode)"}

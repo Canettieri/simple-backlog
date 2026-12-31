@@ -1,4 +1,4 @@
-SIMPLE BACKLOG — versão 0.1.6 preview (Windows x64)
+SIMPLE BACKLOG — versão @VERSION@ (Windows x64)
 
 1. Extraia o ZIP completo para uma pasta de sua escolha.
 2. Feche qualquer versão anterior do Simple Backlog.
@@ -22,5 +22,5 @@ novos jogos e atualização de metadados dependem de conexão e IGDB.
 Para testar sem alterar a biblioteca, use "Abrir ambiente de teste.cmd".
 Links oficiais da IGDB e Twitch abrem o navegador apenas quando clicados.
 
-Esta é uma compilação local de teste, ainda não assinada digitalmente.
+Esta é uma compilação, ainda não assinada digitalmente.
 As licenças de Node.js e WebView2 SDK estão na pasta licenses.
