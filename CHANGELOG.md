@@ -1,6 +1,7 @@
 # Histórico de versões
 
 ## 0.1.7 (em desenvolvimento)
+- Ao marcar um jogo como finalizado ou adicioná-lo com esse status, a data da conclusão é solicitada antes de salvar. A data de hoje vem sugerida e pode ser alterada; o histórico anterior é preservado.
 - Aviso na inicialização quando o WebView2 Runtime estiver ausente, com opção de abrir a página oficial de download da Microsoft.
 
 ## 0.1.6 — 30/12/2026

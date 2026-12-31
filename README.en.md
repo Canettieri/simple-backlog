@@ -18,7 +18,7 @@ No Simple Backlog account is required. Your library stays on your computer witho
 
 - Browse game covers, search IGDB, and filter by platform, genre, status, and rating.
 - Track finished, playing, next-to-play, acquired, and abandoned games; combine statuses where appropriate.
-- Record each completion, played platforms, playtime, favorites, and 100% completion.
+- Confirm or change the date when marking a game as completed, record repeat completions, played platforms, playtime, favorites, and 100% completion.
 - Rate games from 0 to 10 and write automatically saved personal notes, tips, or reviews.
 - Track DLC and expansion progress within the main game.
 - Randomly pick a game from your next-to-play list.

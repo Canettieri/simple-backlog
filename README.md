@@ -18,7 +18,7 @@ Não é necessário ter uma conta do Simple Backlog. A biblioteca fica no seu co
 
 - **Biblioteca de jogos:** capas, pesquisa dinâmica na IGDB, metadados, filtros por plataforma, gênero, status e avaliação.
 - **Progresso:** organize a coleção em Finalizados, Jogando, Próximos a jogar, Adquiridos e Abandonados. Combine status quando fizer sentido.
-- **Histórico pessoal:** registre cada conclusão, a plataforma utilizada, o tempo jogado, os favoritos e a conclusão de 100%.
+- **Histórico pessoal:** confirme ou altere a data ao marcar um jogo como finalizado, registre novas conclusões, a plataforma utilizada, o tempo jogado, os favoritos e a conclusão de 100%.
 - **Notas e anotações:** avaliação pessoal de 0 a 10 e espaço de texto livre com salvamento automático para impressões, dicas, macetes ou reviews.
 - **Expansões:** acompanhe o progresso das DLCs e expansões dentro do jogo principal.
 - **Sorteio:** escolha aleatoriamente um dos jogos que pretende jogar.
