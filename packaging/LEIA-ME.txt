@@ -1,0 +1,26 @@
+SIMPLE BACKLOG — versão 0.1.6 preview (Windows x64)
+
+1. Extraia o ZIP completo para uma pasta de sua escolha.
+2. Feche qualquer versão anterior do Simple Backlog.
+3. Abra "Simple Backlog.exe".
+
+Não é necessário instalar Node.js: o runtime está incluído. A janela
+própria usa Microsoft WebView2 Runtime (independente do navegador Edge)
+e componentes do Windows (.NET Framework e PowerShell). Se o runtime
+WebView2 não estiver instalado, instale-o pelo site oficial da Microsoft:
+https://developer.microsoft.com/microsoft-edge/webview2/
+
+DADOS
+Biblioteca, capas, credenciais e backups ficam no perfil local do Windows,
+em %LOCALAPPDATA%\Simple Backlog. Ao abrir na mesma conta Windows, esta
+versão usa os dados existentes. Mover apenas a pasta do programa não
+transfere a biblioteca para outro PC: exporte e restaure um backup.
+A chave IGDB deve ser configurada novamente no outro computador.
+
+O catálogo já cadastrado pode ser consultado sem internet. Pesquisa,
+novos jogos e atualização de metadados dependem de conexão e IGDB.
+Para testar sem alterar a biblioteca, use "Abrir ambiente de teste.cmd".
+Links oficiais da IGDB e Twitch abrem o navegador apenas quando clicados.
+
+Esta é uma compilação local de teste, ainda não assinada digitalmente.
+As licenças de Node.js e WebView2 SDK estão na pasta licenses.
