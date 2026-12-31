@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 0.1.9 (em desenvolvimento)
+- Atalhos de teclado personalizáveis para adicionar jogos, pesquisar a biblioteca e abrir configurações (Ctrl+N, Ctrl+F e Ctrl+, por padrão).
+- Captura de teclas nas configurações, prevenção de combinações duplicadas e restauração dos padrões.
+- Tab preservado para navegação; Esc fecha diálogos. Atalhos simples não interrompem a digitação.
+- Preferências de teclado salvas na biblioteca local e incluídas nos backups.
+
 ## 0.1.8 - 31/12/2026
 - Launcher Linux x64 baseado em Electron, com AppImage e TAR.GZ e os mesmos dados, interface e funcionalidades do Windows.
 - Credenciais IGDB protegidas pelo chaveiro do Linux quando disponível, ou mantidas apenas durante a sessão.

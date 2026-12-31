@@ -62,3 +62,14 @@
 .chip[data-action="toggleFav"].on{border-color:var(--favorite);color:var(--favorite-ink);background:#472b36}
 .mark.fav .ico svg,.chip[data-action="toggleFav"].on .ico svg{fill:var(--favorite);stroke:var(--favorite)}
 @media(max-width:760px){.brandmark{width:40px;height:40px}}
+.shortcut-intro{margin:0 0 8px;line-height:1.5}
+.shortcut-key{border:1px solid var(--border);background:var(--surface2);border-radius:7px;padding:8px 13px;min-width:108px;color:var(--text)}
+.shortcut-key:hover{border-color:var(--accent);color:var(--accent)}
+.shortcut-key kbd,.shortcut-fixed,.shortcut-hint,.shortcut-capture kbd{font-family:inherit;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.shortcut-fixed{padding:8px 13px;border:1px solid var(--border);border-radius:7px;color:var(--muted)}
+.shortcut-fixed-label{font-size:11px}
+.shortcut-hint{padding:2px 5px;border:1px solid #ffffff55;border-radius:4px;font-size:10px;opacity:.86}
+.shortcut-capture{display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 12px;border:1px dashed var(--accent);border-radius:8px;background:var(--surface2);color:var(--muted);text-align:center}
+.shortcut-capture kbd{color:var(--text);font-size:22px}
+.shortcut-capture:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.shortcut-reset{flex-wrap:wrap}

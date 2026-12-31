@@ -59,7 +59,27 @@ async function start(){
   if(selfTest){
     for(let i=0;i<80;i++){
       const state=await contents.executeJavaScript('({games:document.querySelectorAll(".game").length,ready:typeof window.SimpleBacklogCanClose==="function",node:typeof window.require})');
-      if(state.games===10&&state.ready){assert.equal(state.node,'undefined');console.log('Linux Electron, SQLite and UI self-test: OK');await finish(0);return}
+      if(state.games===10&&state.ready){
+        assert.equal(state.node,'undefined');
+        const tested=await contents.executeJavaScript(`(async()=>{
+          const press=(key,ctrlKey=false,target=document.activeElement)=>target.dispatchEvent(new KeyboardEvent('keydown',{key,ctrlKey,bubbles:true,cancelable:true}));
+          const check=(ok,label)=>{if(!ok)throw Error(label)};
+          press('n',true);check(document.querySelector('#onlineSearch'),'default add');press('Escape');
+          press(',',true);check(document.querySelector('#shortcutPanel'),'settings shortcut');
+          document.querySelector('[data-action="editShortcut"][data-value="add"]').click();
+          press('f',true);check(!document.querySelector('#shortcutError').hidden,'conflict rejected');press('g');
+          for(let n=0;n<80&&!window.SimpleBacklogCanClose();n++)await new Promise(r=>setTimeout(r,50));
+          check(window.SimpleBacklogCanClose(),'save completed');
+          const state=await window.BacklogApi.state();check(state.shortcuts.add==='G','custom shortcut stored');
+          press('f',true);const search=document.querySelector('#librarySearch');check(document.activeElement===search,'library search focused');
+          press('g',false,search);check(!document.querySelector('#onlineSearch'),'typing protected');
+          search.blur();press('g',false,document.body);check(document.querySelector('#onlineSearch'),'custom add');press('Escape');
+          press(',',true);document.querySelector('[data-action="resetShortcuts"]').click();
+          for(let n=0;n<80&&!window.SimpleBacklogCanClose();n++)await new Promise(r=>setTimeout(r,50));
+          check((await window.BacklogApi.state()).shortcuts.add==='Ctrl+N','defaults restored');return true;
+        })()`);
+        assert.equal(tested,true);console.log('Linux Electron, SQLite, shortcuts and UI self-test: OK');await finish(0);return
+      }
       await new Promise(r=>setTimeout(r,250));
     }
     throw Error('Linux UI self-test timed out');

@@ -11,7 +11,7 @@ try {
   assert.ok(Array.isArray(store.state().games));
   assert.equal(store.db.prepare('SELECT 1 AS ok').get().ok,1);
 } finally {store.close()}
-for(const file of ['index.html','app.js','storage.js','style.css','assets/covers.png','assets/app-icon.png']){
+for(const file of ['index.html','app.js','storage.js','shortcuts.js','style.css','assets/covers.png','assets/app-icon.png']){
   assert.ok(fs.statSync(path.join(__dirname,'..','app',file)).size>0,file);
 }
 console.log('Runtime, SQLite and bundled application files: OK');

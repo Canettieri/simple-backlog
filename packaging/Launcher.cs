@@ -229,6 +229,7 @@ internal sealed class BacklogWindow : Form
             if (closing) return;
             CoreWebView2 core = view.CoreWebView2;
             core.Settings.AreDevToolsEnabled = false;
+            core.Settings.AreBrowserAcceleratorKeysEnabled = false;
             core.Settings.IsWebMessageEnabled = false;
             core.Settings.IsPasswordAutosaveEnabled = false;
             core.Settings.IsGeneralAutofillEnabled = false;

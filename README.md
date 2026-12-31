@@ -24,6 +24,7 @@ Não é necessário ter uma conta do Simple Backlog. A biblioteca fica no seu co
 - **Sorteio:** escolha aleatoriamente um dos jogos que pretende jogar.
 - **Estatísticas:** acompanhe conclusões, avaliações e outros indicadores da sua biblioteca.
 - **Backup e lixeira:** backups automáticos, exportação, restauração e recuperação de jogos removidos.
+- **Atalhos de teclado:** Ctrl+N para adicionar jogos, Ctrl+F para pesquisar e Ctrl+, para abrir configurações. Personalize em Configurações → Atalhos de teclado.
 - **Idiomas:** português do Brasil e inglês. Os metadados são exibidos conforme disponibilizados pela fonte.
 
 O Simple Backlog não é uma loja ou um launcher. Não instala nem executa jogos, não oferece wishlist de compras e não importa bibliotecas de outros serviços.

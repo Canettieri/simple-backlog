@@ -24,6 +24,7 @@ No Simple Backlog account is required. Your library stays on your computer witho
 - Randomly pick a game from your next-to-play list.
 - View personal library statistics.
 - Back up and restore your data, or recover deleted games from the trash.
+- Customize keyboard shortcuts in Settings: Ctrl+N to add games, Ctrl+F to search, and Ctrl+, to open settings by default.
 - Use the interface in Brazilian Portuguese or English. Game metadata is displayed as provided by the source.
 
 Simple Backlog is not a game launcher or store. It does not install or run games, maintain purchase wishlists, or import other services' libraries.
