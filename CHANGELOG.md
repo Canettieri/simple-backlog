@@ -1,6 +1,10 @@
 # Histórico de versões
 
-## 0.1.10 (em desenvolvimento)
+## 0.1.10 - 31/12/2026
+- Jogando passa a ser incompatível com Abandonado e Próximos a jogar; a troca automática preserva o histórico e os outros status.
+- Ordem de prioridade fixa dos dois status nas capas: Finalizado, Jogando, Abandonado, Próximo a jogar e Adquirido.
+- Ícones do menu e dos status substituídos por vetores Lucide, com atribuição de licença ISC/MIT; Biblioteca com o mesmo desenho de grade e diamante de 100% preservado.
+- Ícones de status e favoritos nas capas com 18 px, mantendo a margem interna.
 - Gráfico de conclusões por mês com seletor de ano e contagem de todas as conclusões do histórico, incluindo repetidas.
 - Conclusões com apenas o ano informado continuam no gráfico anual; anos históricos com registros também ficam disponíveis.
 
