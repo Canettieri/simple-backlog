@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Nova tag (ex.: v0.1.6-preview)'
+        description: 'Nova tag (ex.: v0.1.7-preview)'
         required: true
         type: string
 
@@ -83,9 +83,28 @@ jobs:
           $zip = "dist/SimpleBacklog-$env:RELEASE_VERSION-win-x64.zip"
           $checksum = "$zip.sha256"
           if (!(Test-Path -LiteralPath $zip) -or !(Test-Path -LiteralPath $checksum)) { throw 'Release assets missing.' }
-          $title = "Simple Backlog $env:RELEASE_TAG - Windows x64"
-          $notes = "Extraia o ZIP completo e abra Simple Backlog.exe. O Node.js esta incluido. Requer WebView2 Runtime. O arquivo .sha256 permite verificar a integridade. Aplicativo ainda nao assinado digitalmente. Codigo original sob GPL-3.0-only; consulte LICENSE e NOTICE.md. Codigo-fonte correspondente: https://github.com/$env:GITHUB_REPOSITORY/archive/$env:RELEASE_COMMIT.zip . Consulte CHANGELOG.md para as alteracoes."
-          $params = @('release','create',$env:RELEASE_TAG,$zip,$checksum,'--title',$title,'--notes',$notes,'--generate-notes','--repo',$env:GITHUB_REPOSITORY)
+          $title = "Simple Backlog $env:RELEASE_VERSION - Windows x64"
+          $version = ($env:RELEASE_VERSION -split '-')[0]
+          $changelog = Get-Content -LiteralPath CHANGELOG.md -Raw -Encoding UTF8
+          $pattern = '(?ms)^## ' + [regex]::Escape($version) + '(?:[ \t]+[^\r\n]*)?\r?\n(?<notes>.*?)(?=^## |\z)'
+          $section = [regex]::Match($changelog, $pattern)
+          if (!$section.Success -or !$section.Groups['notes'].Value.Trim()) { throw "Changelog entry missing for $version." }
+          $notes = @"
+          ## Novidades
+
+          $($section.Groups['notes'].Value.Trim())
+
+          ## Como usar
+
+          Extraia o ZIP completo e abra **Simple Backlog.exe**. O Node.js está incluído. Se o WebView2 Runtime estiver ausente, o aplicativo indicará como baixá-lo pelo site oficial da Microsoft.
+
+          O arquivo ``.sha256`` permite verificar a integridade do ZIP. O aplicativo ainda não é assinado digitalmente. Consulte LICENSE e NOTICE.md para as licenças.
+
+          [Código-fonte correspondente](https://github.com/$env:GITHUB_REPOSITORY/archive/$env:RELEASE_COMMIT.zip)
+          "@
+          $notesFile = Join-Path $env:RUNNER_TEMP 'release-notes.md'
+          [IO.File]::WriteAllText($notesFile, $notes, [Text.UTF8Encoding]::new($false))
+          $params = @('release','create',$env:RELEASE_TAG,$zip,$checksum,'--title',$title,'--notes-file',$notesFile,'--repo',$env:GITHUB_REPOSITORY)
           if ($env:GITHUB_EVENT_NAME -eq 'push') { $params += '--verify-tag' }
           else { $params += @('--target',$env:RELEASE_COMMIT) }
           if ($env:RELEASE_VERSION.Contains('-')) { $params += @('--prerelease','--latest=false') }

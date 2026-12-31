@@ -1,8 +1,11 @@
 # Histórico de versões
 
-## 0.1.7 (em desenvolvimento)
-- Ao marcar um jogo como finalizado ou adicioná-lo com esse status, a data da conclusão é solicitada antes de salvar. A data de hoje vem sugerida e pode ser alterada; o histórico anterior é preservado.
-- Aviso na inicialização quando o WebView2 Runtime estiver ausente, com opção de abrir a página oficial de download da Microsoft.
+## 0.1.7 - 31/12/2026
+- Ao marcar um jogo como finalizado ou adicioná-lo com esse status, confirme a data de hoje ou escolha outra data antes de salvar.
+- O horário e a plataforma são opcionais. Também é possível informar apenas o ano da conclusão, caso não se lembre da data exata.
+- Conclusões antigas sem data podem ser corrigidas no histórico, sem criar registros duplicados. O botão **Zerei de novo** continua registrando novas conclusões.
+- Caso o WebView2 Runtime esteja ausente, o aplicativo oferece a opção de abrir a página oficial de download da Microsoft. A instalação continua sendo manual.
+- O pacote portátil inclui os avisos de licença e o link para o código-fonte correspondente à versão.
 
 ## 0.1.6 — 30/12/2026
 - Mascote de controle sorridente aprovado; mesma identidade no menu, favicon e ícone do Windows.
