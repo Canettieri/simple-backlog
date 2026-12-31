@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   linux:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 25
     steps:
       - name: Checkout
@@ -45,7 +45,7 @@ jobs:
       - name: Install graphical test dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install --no-install-recommends -y xvfb xauth libgtk-3-0t64 libnss3 libasound2t64 libgbm1 desktop-file-utils
+          sudo apt-get install --no-install-recommends -y xvfb xauth libgtk-3-0 libnss3 libasound2 libgbm1 desktop-file-utils
       - name: Build and validate Linux portable packages
         env:
           RELEASE_VERSION: ${{ inputs.version }}
