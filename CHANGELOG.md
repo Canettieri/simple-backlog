@@ -6,6 +6,7 @@
 - Conclusões antigas sem data podem ser corrigidas no histórico, sem criar registros duplicados. O botão **Zerei de novo** continua registrando novas conclusões.
 - Caso o WebView2 Runtime esteja ausente, o aplicativo oferece a opção de abrir a página oficial de download da Microsoft. A instalação continua sendo manual.
 - O pacote portátil inclui os avisos de licença e o link para o código-fonte correspondente à versão.
+- A GPL v3 permanece como licença do código original, com uma exceção específica para o SDK WebView2, documentada no NOTICE.md.
 
 ## 0.1.6 — 30/12/2026
 - Mascote de controle sorridente aprovado; mesma identidade no menu, favicon e ícone do Windows.

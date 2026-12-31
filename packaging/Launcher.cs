@@ -1,3 +1,4 @@
+// Licensed under GPL-3.0-only with the WebView2 linking exception in NOTICE.md.
 using System;
 using System.Diagnostics;
 using System.Drawing;

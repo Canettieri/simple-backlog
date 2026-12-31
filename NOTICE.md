@@ -4,7 +4,13 @@ Copyright (c) 2026 Paulo Canettieri, to the extent of his rights in the project.
 
 ## Software
 
-The original Simple Backlog software is distributed under the GNU General Public License, version 3 only (SPDX: GPL-3.0-only). The complete license text is in [LICENSE](LICENSE). The software is provided without warranty as described in that license. Contributions and third-party material retain their applicable copyright notices and terms.
+The original Simple Backlog software is distributed under the GNU General Public License, version 3 only (GPL-3.0-only), with the narrowly scoped WebView2 linking exception below. The complete GPL text is in [LICENSE](LICENSE). The software is provided without warranty as described in that license. Contributions and third-party material retain their applicable copyright notices and terms.
+
+### WebView2 linking exception (additional permission under GPLv3 section 7)
+
+To the extent of his copyright rights in Simple Backlog, Paulo Canettieri grants permission to link or combine the GPL-covered Simple Backlog code with the official Microsoft WebView2 SDK libraries and to convey the resulting executable together with those libraries, subject to their own applicable license terms. This permission also covers using the resulting program with the separately installed Microsoft WebView2 Runtime. The corresponding source of Simple Backlog and of all other GPL-covered material must still be provided in accordance with the GPLv3; this additional permission does not require providing the source code of the unmodified official WebView2 SDK libraries or Runtime solely because they are linked or combined with Simple Backlog. No permission to redistribute Microsoft components beyond their own license terms is granted. All other GPLv3 conditions remain in effect. This exception does not extend to unrelated libraries or other non-GPL components. Recipients may remove this additional permission as provided in GPLv3 section 7.
+
+**Resumo em português:** o código original permanece sob GPL v3. Esta permissão adicional abrange exclusivamente a vinculação e distribuição com as bibliotecas oficiais do SDK WebView2 da Microsoft, respeitando a licença própria desses componentes, e o uso do Runtime instalado separadamente. A disponibilização do código-fonte correspondente do Simple Backlog continua obrigatória nos termos da GPL.
 
 Source code and development documentation are available at https://github.com/Canettieri/simple-backlog. The source archives linked from each release identify the source used for that release; future portable builds include an explicit source reference.
 
@@ -23,4 +29,4 @@ O nome e o logotipo identificam o projeto original. Versões modificadas podem i
 - Microsoft WebView2 Runtime and Windows/.NET Framework are separately installed system components subject to their respective terms; they are not included in the Simple Backlog distribution.
 - IGDB game metadata and real game covers are supplied by IGDB and their respective rights holders. They are not licensed under the Simple Backlog GPL and are not bundled in the released package. Use is subject to the provider's terms.
 
-The GPL does not replace any third-party license or give rights in third-party assets. The SDK's separate redistribution notice is retained; the availability of corresponding SDK source or need for a linking exception should be reviewed before general GPL binary distribution.
+The GPL does not replace any third-party license or give rights in third-party assets. The SDK's separate redistribution notice is retained; the WebView2 linking exception above applies only within its stated scope.

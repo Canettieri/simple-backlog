@@ -71,6 +71,8 @@ Report bugs and suggestions through [GitHub Issues](https://github.com/Canettier
 
 The original Simple Backlog code is available under the [GNU General Public License v3.0 (GPL-3.0-only)](LICENSE), without warranty. You may use, study, modify, and redistribute the code under its terms. Distributed derivatives must comply with the GPL, including providing corresponding source.
 
+[NOTICE.md](NOTICE.md) provides a narrowly scoped additional permission under GPLv3 section 7 for linking and distribution with the official WebView2 SDK libraries under their own license. All other code remains under the GPLv3.
+
 The Simple Backlog name and logo identify the original project and are not licensed for branding modified versions. See [NOTICE.md](NOTICE.md) for copyright, project identity, and third-party license notices. These notices do not restrict the freedoms granted to the code under the GPL.
 
 Future portable packages include the license, notices, and a reference to their corresponding source.

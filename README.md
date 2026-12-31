@@ -86,6 +86,8 @@ Encontrou um erro ou tem uma sugestão? Use as [Issues do GitHub](https://github
 
 O código original do Simple Backlog está disponível sob a [GNU General Public License v3.0 (GPL-3.0-only)](LICENSE), sem garantia. É permitido utilizar, estudar, modificar e redistribuir o código nos termos da GPL. Versões derivadas distribuídas devem respeitar suas condições, inclusive a disponibilização do código-fonte correspondente.
 
+O [NOTICE.md](NOTICE.md) contém uma permissão adicional prevista na seção 7 da GPL v3, específica para a vinculação e distribuição com as bibliotecas oficiais do SDK WebView2 sob sua própria licença. O restante do código permanece sob a GPL v3.
+
 O nome e o logotipo identificam o projeto original e não são liberados para a identidade visual de versões modificadas. Consulte [NOTICE.md](NOTICE.md) para os avisos de autoria, a política de marca e as licenças das dependências. Esses avisos não limitam as liberdades concedidas ao código pela GPL.
 
 O ZIP das próximas versões incluirá a licença, os avisos de terceiros e uma referência ao código-fonte correspondente.

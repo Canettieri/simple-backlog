@@ -65,7 +65,7 @@ Não envie bancos de dados, capas reais em cache, credenciais, backups, logs ou 
 O arquivo `.slbbackup` utiliza verificações de integridade SHA-256, mas não é criptografado. A restauração valida o conteúdo e cria uma cópia de segurança antes da substituição da biblioteca.
 ## Licença e distribuição
 
-O código original é licenciado sob GPL-3.0-only. Consulte `LICENSE` e `NOTICE.md` (incluindo os termos da identidade visual e os avisos de dependências).
+O código original é licenciado sob GPL-3.0-only, com uma permissão adicional específica para o WebView2, nos termos da seção 7 da GPL v3. Consulte `LICENSE` e `NOTICE.md` (incluindo a exceção, os termos da identidade visual e os avisos de dependências).
 
 O script de compilação inclui esses documentos no pacote e os registra no manifesto de integridade. Nas compilações do GitHub Actions, `-SourceCommit` informa o commit exato usado para a release; o leia-me do ZIP e as notas da release apontam para o arquivo de código-fonte correspondente. O GitHub também gera seus próprios arquivos de código-fonte por tag.
 
