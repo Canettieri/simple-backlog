@@ -1,6 +1,6 @@
 # Histórico de versões
 
-## 0.1.9 (em desenvolvimento)
+## 0.1.9 - 31/12/2026
 - Ícones de Configurações e Jogando redesenhados, com traços mais uniformes e legíveis.
 - Atalhos de teclado personalizáveis para adicionar jogos, pesquisar a biblioteca e abrir configurações (Ctrl+N, Ctrl+F e Ctrl+, por padrão).
 - Captura de teclas nas configurações, prevenção de combinações duplicadas e restauração dos padrões.
