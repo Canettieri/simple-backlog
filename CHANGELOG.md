@@ -1,6 +1,7 @@
 # Histórico de versões
 
 ## 0.1.9 (em desenvolvimento)
+- Ícones de Configurações e Jogando redesenhados, com traços mais uniformes e legíveis.
 - Atalhos de teclado personalizáveis para adicionar jogos, pesquisar a biblioteca e abrir configurações (Ctrl+N, Ctrl+F e Ctrl+, por padrão).
 - Captura de teclas nas configurações, prevenção de combinações duplicadas e restauração dos padrões.
 - Tab preservado para navegação; Esc fecha diálogos. Atalhos simples não interrompem a digitação.
