@@ -2,7 +2,7 @@
   <img src="app/assets/app-icon.png" alt="Simple Backlog logo" width="100">
   <h1>Simple Backlog</h1>
   <p>Your games. Your history. On your computer.</p>
-  <p><strong>Windows x64 · Linux x64 (testing) · Android (preview)</strong> · Portable · Version 0.3.0 · <a href="LICENSE">GPL v3.0</a></p>
+  <p><strong>Windows x64 · Linux x64 (testing) · Android (preview)</strong> · Portable · Version 0.3.1 · <a href="LICENSE">GPL v3.0</a></p>
   <p><a href="https://github.com/Canettieri/simple-backlog/releases"><strong>Download Simple Backlog</strong></a> · <a href="README.pt-BR.md">Português do Brasil</a> · <a href="CHANGELOG.md">Changelog</a></p>
 </div>
 
@@ -86,7 +86,7 @@ IGDB credentials are excluded by default. In Settings → Data and backups, you 
 
 The app uses HTML, CSS, JavaScript, Node.js 24, SQLite, C#/.NET Framework, Windows Forms, and WebView2. See the [development guide (Portuguese)](docs/DEVELOPMENT.md) and [changelog](CHANGELOG.md).
 
-Simple Backlog has reached public version 0.3.0. Dark and light themes are available in Settings. Broader Windows and offline testing is still needed. The IGDB integration depends on API availability and provider terms, and the individual-credentials model still needs validation for general distribution. Third-party game metadata and covers belong to their respective owners. Simple Backlog is not affiliated with IGDB, Twitch, or Microsoft.
+Simple Backlog has reached public version 0.3.1. Dark and light themes are available in Settings. Broader Windows and offline testing is still needed. The IGDB integration depends on API availability and provider terms, and the individual-credentials model still needs validation for general distribution. Third-party game metadata and covers belong to their respective owners. Simple Backlog is not affiliated with IGDB, Twitch, or Microsoft.
 
 Report bugs and suggestions through [GitHub Issues](https://github.com/Canettieri/simple-backlog/issues). Include the app version and reproduction steps, but never credentials, personal library data, or backups.
 ## License

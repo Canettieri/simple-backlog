@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 0.3.1 - 02/01/2027
+- Corrige o teste gráfico do pacote Linux para verificar a versão no título da janela.
+- Inclui todas as mudanças da versão 0.3.0, listadas abaixo.
+
 ## 0.3.0 - 02/01/2027
 - Lista de desejos exclusiva, separada da biblioteca por padrão, com opção de exibição nas configurações e conversão para o backlog; Windows e Android 0.1.10-preview. Ordenações por nota, horas, ano de lançamento, conclusão recente e adição mais antiga.
 - Ordenação alfabética A–Z no Windows e Android 0.1.9-preview, além de mais recentes e jogando primeiro; a escolha é preservada nas sessões seguintes.

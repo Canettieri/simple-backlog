@@ -2,6 +2,10 @@
 
 Full historical notes in Brazilian Portuguese: [CHANGELOG.pt-BR.md](CHANGELOG.pt-BR.md).
 
+## 0.3.1 - 2027-01-02
+- Fix the Linux packaging smoke test to validate the version in the window title.
+- Includes all changes from 0.3.0, listed below.
+
 ## 0.3.0 - 2027-01-02
 - Optional personal OneDrive backups on Windows and experimental two-way Windows–Android synchronization. Changes are queued offline and retried automatically; conflicting field edits can be reviewed explicitly.
 - Android companion (0.1.10-preview): browse offline, search IGDB and add games without the PC running, edit existing games, and synchronize when the PC is available. Drawer navigation, cover grid, light/dark themes, status indicators, and tabbed details.

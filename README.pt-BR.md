@@ -2,7 +2,7 @@
   <img src="app/assets/app-icon.png" alt="Logotipo do Simple Backlog" width="100">
   <h1>Simple Backlog</h1>
   <p>Sua biblioteca de jogos. Seu histórico. No seu computador.</p>
-  <p><strong>Windows x64 · Linux x64 (em teste) · Android (preview)</strong> · Portátil · Versão 0.3.0 · <a href="LICENSE">GPL v3.0</a></p>
+  <p><strong>Windows x64 · Linux x64 (em teste) · Android (preview)</strong> · Portátil · Versão 0.3.1 · <a href="LICENSE">GPL v3.0</a></p>
   <p><a href="https://github.com/Canettieri/simple-backlog/releases"><strong>Baixar Simple Backlog</strong></a> · <a href="README.md">English</a> · <a href="CHANGELOG.pt-BR.md">Histórico de versões</a></p>
 </div>
 
@@ -95,7 +95,7 @@ O código, os testes, a compilação local e o processo de publicação estão d
 
 ## Estado do projeto
 
-O Simple Backlog chegou à versão pública 0.3.0. A interface tem temas escuro e claro, selecionáveis nas configurações. Alguns fluxos, especialmente o uso offline em diferentes computadores e o comportamento da janela do Windows, ainda precisam de validação mais ampla.
+O Simple Backlog chegou à versão pública 0.3.1. A interface tem temas escuro e claro, selecionáveis nas configurações. Alguns fluxos, especialmente o uso offline em diferentes computadores e o comportamento da janela do Windows, ainda precisam de validação mais ampla.
 
 A integração IGDB depende da disponibilidade da API e dos termos do provedor. O modelo de credenciais individuais para distribuição geral ainda precisa de validação. Metadados e capas de jogos reais pertencem aos respectivos titulares; o Simple Backlog não é afiliado à IGDB, à Twitch ou à Microsoft.
 

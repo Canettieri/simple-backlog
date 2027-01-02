@@ -65,7 +65,7 @@ async function start(){
         const tested=await contents.executeJavaScript(`(async()=>{
           const press=(key,ctrlKey=false,target=document.activeElement)=>target.dispatchEvent(new KeyboardEvent('keydown',{key,ctrlKey,bubbles:true,cancelable:true}));
           const check=(ok,label)=>{if(!ok)throw Error(label)};
-          check(document.querySelector('.app-version')?.textContent==='v'+(await window.BacklogApi.state()).version,'package version visible');
+          check(document.title==='Simple Backlog v'+(await window.BacklogApi.state()).version,'package version visible in window title');
           check(!document.body.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true})),'browser context menu suppressed');
           press('z',true,document.body);check(document.querySelector('#onlineSearch'),'default add');press('Escape');
           press('c',true,document.body);check(document.querySelector('#shortcutPanel'),'settings shortcut');
