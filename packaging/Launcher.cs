@@ -18,6 +18,12 @@ using Microsoft.Web.WebView2.WinForms;
 
 internal static class Program
 {
+    internal static string WindowTitle(string version, bool demo)
+    {
+        return "Simple Backlog" + (String.IsNullOrWhiteSpace(version) ? "" : " v" + version)
+            + (demo ? " - ambiente de teste" : "");
+    }
+
     [STAThread]
     private static int Main(string[] args)
     {
@@ -139,7 +145,9 @@ internal sealed class BacklogWindow : Form
     internal BacklogWindow(string root, string runtime, string script, bool demo)
     {
         this.root = root; this.runtime = runtime; this.script = script; this.demo = demo;
-        Text = demo ? "Simple Backlog — ambiente de teste" : "Simple Backlog";
+        var version = (AssemblyInformationalVersionAttribute)Attribute.GetCustomAttribute(
+            Assembly.GetExecutingAssembly(), typeof(AssemblyInformationalVersionAttribute));
+        Text = Program.WindowTitle(version == null ? null : version.InformationalVersion, demo);
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         StartPosition = FormStartPosition.CenterScreen;
         ClientSize = new Size(1320, 860);
@@ -247,9 +255,9 @@ internal sealed class BacklogWindow : Form
             {
                 a.Handled = true;
                 Uri link;
-                // Only intentional clicks on the two documented official websites open a browser.
+                // Only intentional clicks on supported official websites open a browser.
                 if (a.IsUserInitiated && Uri.TryCreate(a.Uri, UriKind.Absolute, out link) &&
-                    link.Scheme == "https" && (link.Host == "www.igdb.com" || link.Host == "dev.twitch.tv"))
+                    link.Scheme == "https" && (link.Host == "www.igdb.com" || link.Host == "dev.twitch.tv" || ((link.Host == "www.microsoft.com" || link.Host == "microsoft.com") && (link.AbsolutePath == "/devicelogin" || link.AbsolutePath == "/link")) || (link.Host == "entra.microsoft.com" && link.AbsolutePath == "/")))
                 {
                     try { Process.Start(new ProcessStartInfo(link.AbsoluteUri) { UseShellExecute = true }); }
                     catch (Exception ex) { MessageBox.Show(this, ex.Message, Text); }

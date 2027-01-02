@@ -21,6 +21,9 @@ internal static class WebView2RuntimeTests
 
     private static int Main()
     {
+        Check(Program.WindowTitle("0.2.1-preview", false) == "Simple Backlog v0.2.1-preview", "Window title includes full version");
+        Check(Program.WindowTitle("0.2.1-preview", true) == "Simple Backlog v0.2.1-preview - ambiente de teste", "Demo title includes full version");
+        Check(Program.WindowTitle(null, false) == "Simple Backlog", "Window title fallback");
         Scenario("Installed", () => "123.0.0.0", false, true, false, true, 0, 0, 0);
         Scenario("Declined", () => null, false, false, false, false, 1, 0, 0);
         Scenario("Accepted", () => "", false, true, false, false, 1, 1, 0);

@@ -28,7 +28,7 @@ if ((Test-Path -LiteralPath $release) -or (Test-Path -LiteralPath $zip)) { throw
 New-Item -ItemType Directory -Path $release -Force | Out-Null
 foreach($sub in 'app\assets','backend','runtime','licenses') { New-Item -ItemType Directory -Path (Join-Path $release $sub) -Force | Out-Null }
 [IO.File]::WriteAllText((Join-Path $release 'VERSION'), $Version + "`n", [Text.UTF8Encoding]::new($false))
-$files = @('app\index.html','app\app.js','app\storage.js','app\shortcuts.js','app\style.css','app\assets\covers.png','app\assets\app-icon.png','backend\backup.cjs','backend\backup-credentials.cjs','backend\credentials.cjs','backend\demo-catalog.json','backend\dialogs.cjs','backend\igdb.cjs','backend\launch.cjs','backend\self-test.cjs','backend\session.cjs','backend\server.cjs','backend\store.cjs')
+$files = @('app\index.html','app\app.js','app\storage.js','app\shortcuts.js','app\style.css','app\assets\covers.png','app\assets\app-icon.png','backend\backup.cjs','backend\onedrive.cjs','backend\sync.cjs','backend\backup-credentials.cjs','backend\credentials.cjs','backend\demo-catalog.json','backend\dialogs.cjs','backend\igdb.cjs','backend\launch.cjs','backend\self-test.cjs','backend\session.cjs','backend\server.cjs','backend\store.cjs')
 foreach($relative in $files) { Copy-Item -LiteralPath (Join-Path $root $relative) -Destination (Join-Path $release $relative) }
 Copy-Item -LiteralPath $NodePath -Destination (Join-Path $release 'runtime\node.exe')
 Copy-Item -LiteralPath $license -Destination (Join-Path $release 'licenses\NODE-LICENSE.txt')

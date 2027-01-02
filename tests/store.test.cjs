@@ -28,7 +28,7 @@ test('library state reports the version from the build manifest',()=>{const s=ne
 
 test('theme defaults to dark, persists across restarts, validates input and updates backup revision',()=>{const file=dbFile();let s=new LibraryStore(file,{demo:true});assert.equal(s.state().theme,'dark');const revision=s.setting('data_revision');assert.throws(()=>route(s,'PUT','/api/theme',{}),/required/);assert.throws(()=>route(s,'PUT','/api/theme',{theme:'invalid'}),/Invalid theme/);assert.deepEqual(route(s,'PUT','/api/theme',{theme:'light'}),{theme:'light'});assert.notEqual(s.setting('data_revision'),revision);s.close();s=new LibraryStore(file,{demo:true});assert.equal(s.state().theme,'light');assert.deepEqual(route(s,'PUT','/api/theme',{theme:'dark'}),{theme:'dark'});s.close()});
 
-test('library order defaults to newest, persists and validates changes',()=>{const file=dbFile();let s=new LibraryStore(file,{demo:true});assert.equal(s.state().libraryOrder,'recent');assert.throws(()=>route(s,'PUT','/api/library-order',{}),/required/);assert.throws(()=>route(s,'PUT','/api/library-order',{order:'invalid'}),/Invalid library order/);assert.deepEqual(route(s,'PUT','/api/library-order',{order:'playingFirst'}),{libraryOrder:'playingFirst'});s.close();s=new LibraryStore(file,{demo:true});assert.equal(s.state().libraryOrder,'playingFirst');assert.equal(s.libraryOrder('recent'),'recent');s.close()});
+test('library order defaults to newest, persists and validates changes',()=>{const file=dbFile();let s=new LibraryStore(file,{demo:true});assert.equal(s.state().libraryOrder,'recent');assert.throws(()=>route(s,'PUT','/api/library-order',{}),/required/);assert.throws(()=>route(s,'PUT','/api/library-order',{order:'invalid'}),/Invalid library order/);assert.deepEqual(route(s,'PUT','/api/library-order',{order:'playingFirst'}),{libraryOrder:'playingFirst'});s.close();s=new LibraryStore(file,{demo:true});assert.equal(s.state().libraryOrder,'playingFirst');assert.deepEqual(route(s,'PUT','/api/library-order',{order:'alphabetical'}),{libraryOrder:'alphabetical'});s.close();s=new LibraryStore(file,{demo:true});assert.equal(s.state().libraryOrder,'alphabetical');assert.equal(s.libraryOrder('recent'),'recent');s.close()});
 
 test('playing glow defaults on, validates boolean and persists in SQLite',()=>{const file=dbFile();let s=new LibraryStore(file,{demo:true});assert.equal(s.state().playingGlow,true);assert.throws(()=>route(s,'PUT','/api/playing-glow',{}),/required/);assert.throws(()=>route(s,'PUT','/api/playing-glow',{enabled:'false'}),/Invalid playing glow/);assert.deepEqual(route(s,'PUT','/api/playing-glow',{enabled:false}),{playingGlow:false});s.close();s=new LibraryStore(file,{demo:true});assert.equal(s.state().playingGlow,false);assert.equal(s.playingGlow(true),true);s.close()});
 
@@ -37,3 +37,50 @@ test('status hover defaults on and persists independently of playing glow',()=>{
 test('completion history deletion requires the explicit route and leaves other personal data intact',()=>{const file=dbFile();let s=new LibraryStore(file,{demo:true}),g=s.get(1),p={...personal(g),status:['owned'],history:[]};assert.throws(()=>s.save(g.id,g.rev,p),/Completion history cannot be discarded/);assert.throws(()=>route(s,'PUT','/api/games/1/clear-history',{revision:g.rev,personal:p}),/Explicit confirmation required/);assert.throws(()=>route(s,'PUT','/api/games/1/clear-history',{revision:g.rev,personal:{...p,status:['finished']},confirm:true}),/Remove Finished/);const cleared=route(s,'PUT','/api/games/1/clear-history',{revision:g.rev,personal:p,confirm:true});assert.deepEqual(cleared.status,['owned']);assert.equal(cleared.history.length,0);assert.equal(cleared.notes,g.notes);assert.equal(cleared.rating,g.rating);assert.throws(()=>s.save(1,cleared.rev,{...personal(cleared),status:['owned','finished']}),/Completion record required/);s.close();s=new LibraryStore(file,{demo:true});assert.equal(s.get(1).history.length,0);assert.deepEqual(s.get(1).status,['owned']);s.close()});
 
 test('unclassified records are allowed only in trash and need classification to restore',()=>{const file=dbFile(),s=new LibraryStore(file,{demo:true}),g=s.get(1),p=personal(g);assert.throws(()=>s.save(g.id,g.rev,{...p,status:[]}),/classification/);let removed=s.save(g.id,g.rev,{...p,status:[],trash:true});assert.deepEqual(removed.status,[]);assert.equal(removed.trash,true);assert.deepEqual(removed.history,g.history);assert.throws(()=>s.save(g.id,removed.rev,{...personal(removed),trash:false}),/classification/);removed=s.save(g.id,removed.rev,{...personal(removed),trash:false,status:['owned']});assert.deepEqual(removed.status,['owned']);assert.equal(removed.trash,false);assert.deepEqual(removed.history,g.history);s.close()});
+
+test('personal platforms migrate from legacy played, persist independently, and allow explicit clearing',()=>{
+ const file=dbFile();let s=new LibraryStore(file,{demo:true}),legacy=s.get(1),previousHistory=legacy.history;
+ s.db.exec('ALTER TABLE games DROP COLUMN my_platforms');s.close();
+ s=new LibraryStore(file,{demo:true});let g=s.get(1);assert.deepEqual(g.myPlatforms,legacy.played?[legacy.played]:[]);assert.deepEqual(g.history,previousHistory);
+ const before=g.rev;g=s.save(1,before,{...personal(g),myPlatforms:['PC','Xbox Series']});assert.deepEqual(g.myPlatforms,['PC','Xbox Series']);
+ const oldClient=personal(g);delete oldClient.myPlatforms;oldClient.notes='Old client edit';g=s.save(1,g.rev,oldClient);assert.deepEqual(g.myPlatforms,['PC','Xbox Series']);
+ for(const invalid of [null,'PC',['PC','PC'],[''],[' PC '],Array(101).fill('PC')])assert.throws(()=>s.save(1,g.rev,{...personal(g),myPlatforms:invalid}),/Invalid personal platforms/);
+ g=s.save(1,g.rev,{...personal(g),myPlatforms:[],played:'PlayStation 5'});assert.deepEqual(g.history,previousHistory);s.close();
+ s=new LibraryStore(file,{demo:true});assert.deepEqual(s.get(1).myPlatforms,[]);assert.equal(s.get(1).played,'PlayStation 5');s.close();
+});
+test('paused: migrates an existing database without changing classifications or history',()=>{
+ const file=dbFile();let s=new LibraryStore(file,{demo:true});const before=s.list();
+ // Recreate the old CHECK constraint to simulate a pre-Paused installation.
+ s.db.exec("CREATE TABLE game_status_old(game_id INTEGER NOT NULL REFERENCES games(id) ON DELETE CASCADE,status TEXT NOT NULL CHECK(status IN('finished','playing','next','owned','abandoned')),position INTEGER NOT NULL,PRIMARY KEY(game_id,status)); INSERT INTO game_status_old SELECT * FROM game_status; DROP TABLE game_status; ALTER TABLE game_status_old RENAME TO game_status;");
+ const oldRevision=s.setting('data_revision');s.close();
+ s=new LibraryStore(file,{demo:true});
+ try{
+  assert.deepEqual(s.list(),before);assert.notEqual(s.setting('data_revision'),oldRevision);
+  const g=s.get(2);const history=g.history;
+  const paused=s.save(2,g.rev,{...personal(g),status:['paused','next','owned','finished'],history:history.length?history:[{date:'',time:'',platform:'PC'}]});
+  assert.deepEqual(paused.status,['paused','next','owned','finished']);
+  for(const incompatible of ['playing','abandoned'])assert.throws(()=>s.save(2,paused.rev,{...personal(paused),status:['paused',incompatible]}),/mutually exclusive/);
+  assert.equal(s.db.prepare('PRAGMA foreign_key_check').all().length,0);
+  const p=personal(s.state().catalog.find(x=>x.id===12));assert.throws(()=>s.addDemo(12,{...p,status:['paused','abandoned']}),/mutually exclusive/);
+  assert.throws(()=>s.addDemo(12,{...p,status:['paused','playing']}),/mutually exclusive/);
+  assert.deepEqual(s.addDemo(12,{...p,status:['paused','next','owned']}).status,['paused','next','owned']);
+ }finally{s.close()}
+ s=new LibraryStore(file,{demo:true});try{assert.deepEqual(s.get(12).status,['paused','next','owned'])}finally{s.close()}
+});
+test('wishlist is exclusive, persists, and becomes backlog on acquisition',()=>{
+ const file=dbFile();let s=new LibraryStore(file,{demo:true});
+ try{
+  assert.equal(s.state().showWishlist,false);
+  assert.deepEqual(route(s,'PUT','/api/show-wishlist',{enabled:true}),{showWishlist:true});
+  assert.throws(()=>route(s,'PUT','/api/show-wishlist',{enabled:'true'}));
+  const p=personal(s.state().catalog.find(x=>x.id===12));
+  for(const status of ['owned','next','playing','finished','paused','abandoned'])assert.throws(()=>s.addDemo(12,{...p,status:['wishlist',status]}),/mutually exclusive/);
+  const wish=s.addDemo(12,{...p,status:['wishlist']});assert.deepEqual(wish.status,['wishlist']);
+  for(const status of ['owned','next','playing','finished','paused','abandoned'])assert.throws(()=>s.save(12,wish.rev,{...personal(wish),status:['wishlist',status]}),/mutually exclusive/);
+ }finally{s.close()}
+ s=new LibraryStore(file,{demo:true});try{
+  assert.equal(s.showWishlist(),true);const wish=s.get(12);assert.deepEqual(wish.status,['wishlist']);
+  assert.deepEqual(s.save(12,wish.rev,{...personal(wish),status:['owned','next']}).status,['owned','next']);
+  for(const order of ['recent','playingFirst','alphabetical','rating','hours','release','lastFinished','oldest']){assert.equal(s.libraryOrder(order),order);assert.equal(s.state().libraryOrder,order)}
+ }finally{s.close()}
+});

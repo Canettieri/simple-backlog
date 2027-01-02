@@ -1,104 +1,100 @@
 <div align="center">
-  <img src="app/assets/app-icon.png" alt="Logotipo do Simple Backlog" width="100">
+  <img src="app/assets/app-icon.png" alt="Simple Backlog logo" width="100">
   <h1>Simple Backlog</h1>
-  <p>Sua biblioteca de jogos. Seu histórico. No seu computador.</p>
-  <p><strong>Windows x64 · Linux x64 (em teste)</strong> · Portátil · Versão 0.2.0 · <a href="LICENSE">GPL v3.0</a></p>
-  <p><a href="https://github.com/Canettieri/simple-backlog/releases"><strong>Baixar Simple Backlog</strong></a> · <a href="README.en.md">English</a> · <a href="CHANGELOG.md">Histórico de versões</a></p>
+  <p>Your games. Your history. On your computer.</p>
+  <p><strong>Windows x64 · Linux x64 (testing) · Android (preview)</strong> · Portable · Version 0.3.0 · <a href="LICENSE">GPL v3.0</a></p>
+  <p><a href="https://github.com/Canettieri/simple-backlog/releases"><strong>Download Simple Backlog</strong></a> · <a href="README.pt-BR.md">Português do Brasil</a> · <a href="CHANGELOG.md">Changelog</a></p>
 </div>
 
-O Simple Backlog é um aplicativo desktop para organizar os jogos que você já zerou, está jogando ou pretende jogar. Registre seu progresso, consulte sua coleção e relembre suas experiências em uma interface focada nas capas dos jogos.
+Simple Backlog is an app for organizing the games you have finished, are playing, or plan to play. Track your progress, browse your collection, and revisit your gaming history in a cover-focused interface.
 
-Não é necessário ter uma conta do Simple Backlog. A biblioteca fica no seu computador, sem sincronização obrigatória com a nuvem. A pesquisa por jogos utiliza a [IGDB](https://www.igdb.com/), com suas próprias credenciais de API.
+No Simple Backlog account is required. Your library stays on your computer without mandatory cloud synchronization. Game discovery uses [IGDB](https://www.igdb.com/) with your own API credentials.
 
-![Biblioteca do Simple Backlog no tema escuro](docs/library-preview.jpg)
+![Simple Backlog library in dark mode](docs/library-preview.jpg)
 
-*Interface de demonstração com jogos e capas fictícios.*
+*Demonstration interface with fictional games and cover art.*
 
-## Funcionalidades
+## Features
 
-- **Biblioteca de jogos:** capas, pesquisa dinâmica na IGDB, metadados, filtros por plataforma, gênero, status e avaliação.
-- **Progresso:** organize a coleção em Finalizados, Jogando, Próximos a jogar, Adquiridos e Abandonados. Combine status quando fizer sentido.
-- **Histórico pessoal:** confirme ou altere a data ao marcar um jogo como finalizado, registre novas conclusões, a plataforma utilizada, o tempo jogado, os favoritos e a conclusão de 100%.
-- **Notas e anotações:** avaliação pessoal de 0 a 10 e espaço de texto livre com salvamento automático para impressões, dicas, macetes ou reviews.
-- **Expansões:** acompanhe o progresso das DLCs e expansões dentro do jogo principal.
-- **Sorteio:** escolha aleatoriamente um dos jogos que pretende jogar.
-- **Estatísticas:** acompanhe conclusões, avaliações e outros indicadores da sua biblioteca.
-- **Backup e lixeira:** backups automáticos, exportação, restauração e recuperação de jogos removidos.
-- **Atalhos de teclado:** Ctrl+Z para adicionar jogos, Ctrl+X para pesquisar, Ctrl+C para abrir configurações e Ctrl+V para abrir ou fechar os filtros. Essas combinações preservam suas funções originais em campos de texto. Personalize em Configurações → Atalhos de teclado.
-- **Idiomas:** português do Brasil e inglês. Os metadados são exibidos conforme disponibilizados pela fonte.
+- Browse game covers, search IGDB, and filter by platform, genre, status, and rating.
+- Track finished, playing, paused, next-to-play, acquired, and abandoned games; combine statuses where appropriate.
+- Confirm or change the date when marking a game as completed, record repeat completions, played platforms, playtime, favorites, and 100% completion.
+- Rate games from 0 to 10 and write automatically saved personal notes, tips, or reviews.
+- Track DLC and expansion progress within the main game.
+- Randomly pick a game from your next-to-play list.
+- View personal library statistics.
+- Back up and restore your data, or recover deleted games from the trash.
+- Customize keyboard shortcuts in Settings: Ctrl+Z to add games, Ctrl+X to search, Ctrl+C to open settings, and Ctrl+V to toggle filters by default. These combinations retain their normal function in text fields.
+- Use the interface in Brazilian Portuguese or English. Game metadata is displayed as provided by the source.
 
-O Simple Backlog não é uma loja ou um launcher. Não instala nem executa jogos, não oferece wishlist de compras e não importa bibliotecas de outros serviços.
+Simple Backlog is not a game launcher or store. It does not install or run games or import other services' libraries.
 
-## Como baixar e usar
+- Keep a separate wishlist, optionally visible in the main library. Move a wish into your backlog when you acquire it.
+- Sort by newest or oldest additions, playing first, title (A–Z), rating, playtime, release year, or most recent completion.
+- Record multiple personal platforms for each game.
+- Optional OneDrive backups and experimental Windows–Android synchronization, with no Simple Backlog server.
+
+## Download and run
 
 ### Windows
 
-1. Acesse a página de [Releases](https://github.com/Canettieri/simple-backlog/releases).
-2. Baixe o arquivo ZIP para Windows x64 de uma das versões disponíveis.
-3. Extraia todo o conteúdo para uma pasta de sua preferência.
-4. Abra **Simple Backlog.exe**.
+1. Open [Releases](https://github.com/Canettieri/simple-backlog/releases).
+2. Download the Windows x64 ZIP package.
+3. Extract the entire archive to a folder of your choice.
+4. Run **Simple Backlog.exe**.
 
-O Node.js já está incluído no pacote. O aplicativo usa o Microsoft WebView2 Runtime em uma janela própria. Se o componente estiver ausente, o aplicativo oferece a opção de abrir o [site oficial da Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/) para instalá-lo. Nenhum componente é instalado automaticamente. O aplicativo ainda não possui assinatura digital. O arquivo `.sha256` disponibilizado na release permite conferir a integridade do ZIP.
+Node.js is bundled. The app uses Microsoft WebView2 Runtime in its own window. If the component is missing, the app offers to open the [official Microsoft website](https://developer.microsoft.com/microsoft-edge/webview2/) to install it. No component is installed automatically. The app is not digitally signed yet. Each release includes a `.sha256` file to verify the ZIP's integrity.
 
-### Linux x64 (em teste)
+### Linux x64 (testing)
 
-Na versão com suporte a Linux, baixe o AppImage, torne-o executável (`chmod +x SimpleBacklog-*-linux-x64.AppImage`) e execute-o. Como alternativa, extraia o TAR.GZ completo e execute `./AppRun` dentro da pasta. O Electron inclui o motor de renderização e o Node.js; não é necessário instalar WebView2. Algumas distribuições exigem bibliotecas gráficas ou FUSE.
+For a release supporting Linux, download the AppImage, make it executable (`chmod +x SimpleBacklog-*-linux-x64.AppImage`), and run it. Alternatively, extract the entire TAR.GZ and launch `./AppRun` from the extracted folder. Electron includes its rendering engine and Node.js; WebView2 is not needed. Some distributions may require desktop libraries or FUSE.
 
-No NixOS, use `nix-shell -p appimage-run` e depois `appimage-run ./SimpleBacklog-<versão>-linux-x64.AppImage` (substitua `<versão>` pela versão baixada). Veja a [documentação do NixOS](https://wiki.nixos.org/wiki/AppImage).
+On NixOS, run `nix-shell -p appimage-run` followed by `appimage-run ./SimpleBacklog-<version>-linux-x64.AppImage` (replace `<version>` with the downloaded version). See the [NixOS documentation](https://wiki.nixos.org/wiki/AppImage).
 
-A biblioteca Linux fica em `$XDG_DATA_HOME/Simple Backlog` ou `~/.local/share/Simple Backlog`. A credencial da IGDB é protegida pelo chaveiro do Linux quando disponível; caso contrário, permanece somente em memória durante a sessão. O backup do Simple Backlog é compatível entre os sistemas. Por padrão, não inclui credenciais; a inclusão opcional é protegida por senha. Sem chaveiro seguro, a chave de backup é mantida apenas durante a sessão.
+The Linux library is stored in `$XDG_DATA_HOME/Simple Backlog` or `~/.local/share/Simple Backlog`. IGDB credentials use the desktop keyring if available, otherwise remain in memory for the current session. Simple Backlog backups work across both systems and exclude credentials by default. Optional credential inclusion is password-protected; without a secure keyring, the backup key is retained only for the current session.
 
-### Configurar a pesquisa de jogos
+### Android (preview)
 
-Para cadastrar jogos reais, configure suas próprias credenciais da IGDB:
+The experimental Android companion requires Android 8.0 or later. Browse your library offline, search IGDB directly on your phone, and queue additions and edits for synchronization through your personal OneDrive. Connect the same Microsoft account on both devices and configure the same IGDB credentials. The PC processes and publishes queued changes when it is running. See the [Android build guide](android/README.md); test APKs are distributed separately when available. The mobile interface currently uses Brazilian Portuguese.
 
-1. Entre na [Twitch Developer Console](https://dev.twitch.tv/console/apps) com uma conta Twitch que tenha autenticação em dois fatores.
-2. Registre uma aplicação com um nome de sua escolha. Use `http://localhost` como OAuth Redirect URL e o tipo de cliente **Confidential**.
-3. Nas configurações da aplicação, copie o **Client ID** e gere um **Client Secret**.
-4. No Simple Backlog, acesse **Configurações → IGDB → Configurar**.
-5. Informe as credenciais e selecione **Testar e salvar**.
-6. Pesquise um jogo pelo nome (a partir de três caracteres), escolha o resultado e uma classificação.
+### Configure game search
 
-A chave é protegida localmente pelo Windows. Nunca compartilhe o Client Secret em issues, logs, mensagens ou capturas de tela. A integração não requer uma chave compartilhada nem um servidor central.
+1. Sign in to the [Twitch Developer Console](https://dev.twitch.tv/console/apps) with two-factor authentication enabled.
+2. Register an application with a name of your choice, set the OAuth Redirect URL to `http://localhost`, and select **Confidential** as the client type.
+3. Copy the **Client ID** and generate a **Client Secret**.
+4. In Simple Backlog, go to **Settings → IGDB → Configure**.
+5. Enter the credentials and choose the option to test and save them.
+6. Search for a game (at least three characters), select a result, and assign a status.
 
-Consulte a [documentação da API IGDB](https://api-docs.igdb.com/) e a [documentação de autenticação da Twitch](https://dev.twitch.tv/docs/authentication/getting-tokens-oauth/).
+Your credentials are protected locally by Windows. Use the same IGDB credentials on both devices: generating a new Client Secret for the same application invalidates the previous secret. Never share your Client Secret in issues, logs, messages, or screenshots. No shared API key or central service is required.
 
-Para experimentar a interface sem fazer essa configuração, execute `Abrir ambiente de teste.cmd`, incluído no ZIP. A demonstração usa uma biblioteca separada de dados fictícios.
+See the [IGDB API documentation](https://api-docs.igdb.com/) and [Twitch authentication documentation](https://dev.twitch.tv/docs/authentication/getting-tokens-oauth/).
 
-## Seus dados e backups
+To try the interface without configuring IGDB, run the included `Abrir ambiente de teste.cmd` file. It uses a separate fictional demo library.
 
-A biblioteca, as notas, as avaliações, o histórico e as capas em cache são armazenados localmente. Jogos cadastrados podem ser consultados sem internet; pesquisa, novos cadastros e atualização de metadados exigem conexão.
+## Local data and backups
 
-O armazenamento fica em `%LOCALAPPDATA%\Simple Backlog\`, fora da pasta do programa. Mover a pasta do aplicativo para outro computador não transfere a biblioteca. Use **Configurações → Dados e backups** para exportar e restaurar um arquivo `.slbbackup`.
+OneDrive is optional on Windows. Connect your personal Microsoft account in Settings and enable cloud backups or experimental synchronization if you want to use them. Your library remains available locally; cloud files are not end-to-end encrypted. The optional IGDB credential archive is password-protected. Update both PC and Android before adding wishlist entries.
 
-- Backup automático diário quando houver alterações, com retenção e pasta configuráveis.
-- Exportação e restauração de backups do próprio aplicativo.
-- Backup de segurança antes de substituir a biblioteca na restauração.
-- Credenciais da IGDB excluídas por padrão. Em Configurações → Dados e backups, é possível incluí-las separadamente nos backups manuais e automáticos, protegidas por uma senha de pelo menos 12 caracteres, e restaurá-las em outro computador. Guarde essa senha: não há recuperação de senha perdida. A biblioteca pode ser restaurada sem as credenciais.
+Your library, ratings, notes, history, and cached covers are stored locally in `%LOCALAPPDATA%\Simple Backlog\`. Existing games can be viewed offline; online access is required for searches, new games, and metadata updates.
 
-Somente as credenciais opcionais são criptografadas; os dados da biblioteca e as capas não são. Guarde os backups em um local de confiança.
+Move your library to another computer by exporting and restoring a `.slbbackup` file through **Settings → Data and backups**. Automatic daily backups run when data has changed, with configurable retention and destination. Restoration creates a safety backup before replacing the current library.
 
-## Desenvolvimento
+IGDB credentials are excluded by default. In Settings → Data and backups, you can opt in separately for manual and automatic backups, using a password of at least 12 characters. Restore credentials on another computer with that password, or restore only the library. Lost passwords cannot be recovered. Only the credentials are encrypted; library data and covers are not, so keep backups in a trusted location.
 
-A interface é feita com HTML, CSS e JavaScript. O backend usa Node.js 24 e SQLite, com serviço HTTP restrito ao computador local. O executável Windows usa C#/.NET Framework, Windows Forms e WebView2.
+## Development and project status
 
-O código, os testes, a compilação local e o processo de publicação estão descritos no [guia de desenvolvimento](docs/DEVELOPMENT.md). O histórico de mudanças fica no [CHANGELOG](CHANGELOG.md).
+The app uses HTML, CSS, JavaScript, Node.js 24, SQLite, C#/.NET Framework, Windows Forms, and WebView2. See the [development guide (Portuguese)](docs/DEVELOPMENT.md) and [changelog](CHANGELOG.md).
 
-## Estado do projeto
+Simple Backlog has reached public version 0.3.0. Dark and light themes are available in Settings. Broader Windows and offline testing is still needed. The IGDB integration depends on API availability and provider terms, and the individual-credentials model still needs validation for general distribution. Third-party game metadata and covers belong to their respective owners. Simple Backlog is not affiliated with IGDB, Twitch, or Microsoft.
 
-O Simple Backlog chegou à versão pública 0.2.0. A interface tem temas escuro e claro, selecionáveis nas configurações. Alguns fluxos, especialmente o uso offline em diferentes computadores e o comportamento da janela do Windows, ainda precisam de validação mais ampla.
+Report bugs and suggestions through [GitHub Issues](https://github.com/Canettieri/simple-backlog/issues). Include the app version and reproduction steps, but never credentials, personal library data, or backups.
+## License
 
-A integração IGDB depende da disponibilidade da API e dos termos do provedor. O modelo de credenciais individuais para distribuição geral ainda precisa de validação. Metadados e capas de jogos reais pertencem aos respectivos titulares; o Simple Backlog não é afiliado à IGDB, à Twitch ou à Microsoft.
+The original Simple Backlog code is available under the [GNU General Public License v3.0 (GPL-3.0-only)](LICENSE), without warranty. You may use, study, modify, and redistribute the code under its terms. Distributed derivatives must comply with the GPL, including providing corresponding source.
 
-## Feedback
+[NOTICE.md](NOTICE.md) provides a narrowly scoped additional permission under GPLv3 section 7 for linking and distribution with the official WebView2 SDK libraries under their own license. All other code remains under the GPLv3.
 
-Encontrou um erro ou tem uma sugestão? Use as [Issues do GitHub](https://github.com/Canettieri/simple-backlog/issues). Informe a versão do aplicativo, o contexto e os passos para reproduzir o problema. Não inclua suas credenciais, dados da biblioteca ou backups ao abrir uma issue.
-## Licença
+The Simple Backlog name and logo identify the original project and are not licensed for branding modified versions. See [NOTICE.md](NOTICE.md) for copyright, project identity, and third-party license notices. These notices do not restrict the freedoms granted to the code under the GPL.
 
-O código original do Simple Backlog está disponível sob a [GNU General Public License v3.0 (GPL-3.0-only)](LICENSE), sem garantia. É permitido utilizar, estudar, modificar e redistribuir o código nos termos da GPL. Versões derivadas distribuídas devem respeitar suas condições, inclusive a disponibilização do código-fonte correspondente.
-
-O [NOTICE.md](NOTICE.md) contém uma permissão adicional prevista na seção 7 da GPL v3, específica para a vinculação e distribuição com as bibliotecas oficiais do SDK WebView2 sob sua própria licença. O restante do código permanece sob a GPL v3.
-
-O nome e o logotipo identificam o projeto original e não são liberados para a identidade visual de versões modificadas. Consulte [NOTICE.md](NOTICE.md) para os avisos de autoria, a política de marca e as licenças das dependências. Esses avisos não limitam as liberdades concedidas ao código pela GPL.
-
-O ZIP das próximas versões incluirá a licença, os avisos de terceiros e uma referência ao código-fonte correspondente.
+Future portable packages include the license, notices, and a reference to their corresponding source.

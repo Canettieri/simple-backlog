@@ -40,3 +40,9 @@ Desktop.ini
 *.bak
 # One-time local repository setup
 /Inicializar Git.cmd
+/android/.gradle/
+/android/.kotlin/
+/android/local.properties
+/android/**/build/
+/android/**/*.jks
+/android/**/*.keystore

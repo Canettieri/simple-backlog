@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Nova tag (ex.: v0.1.8-preview)'
+        description: 'New tag (e.g. v0.3.0)'
         required: true
         type: string
 
@@ -97,26 +97,28 @@ jobs:
           $linuxBase = "dist/SimpleBacklog-$env:RELEASE_VERSION-linux-x64"
           $linuxAssets = @("$linuxBase.AppImage", "$linuxBase.AppImage.sha256", "$linuxBase.tar.gz", "$linuxBase.tar.gz.sha256")
           foreach($asset in $linuxAssets) { if (!(Test-Path -LiteralPath $asset)) { throw "Linux asset missing: $asset" } }
-          $title = "Simple Backlog $env:RELEASE_VERSION - Windows e Linux x64"
+          $title = "Simple Backlog $env:RELEASE_VERSION - Windows and Linux x64"
           $version = ($env:RELEASE_VERSION -split '-')[0]
           $changelog = Get-Content -LiteralPath CHANGELOG.md -Raw -Encoding UTF8
           $pattern = '(?ms)^## ' + [regex]::Escape($version) + '(?:[ \t]+[^\r\n]*)?\r?\n(?<notes>.*?)(?=^## |\z)'
           $section = [regex]::Match($changelog, $pattern)
           if (!$section.Success -or !$section.Groups['notes'].Value.Trim()) { throw "Changelog entry missing for $version." }
           $notes = @"
-          ## Novidades
+          ## What's new
 
           $($section.Groups['notes'].Value.Trim())
 
-          ## Como usar
+          ## Installation
 
-          Extraia o ZIP completo e abra **Simple Backlog.exe**. O Node.js está incluído. Se o WebView2 Runtime estiver ausente, o aplicativo indicará como baixá-lo pelo site oficial da Microsoft.
+          Extract the full Windows ZIP and run **Simple Backlog.exe**. Node.js is included. If WebView2 Runtime is missing, the app guides you to the official Microsoft download.
 
-          No Linux, dê permissão de execução ao AppImage ou extraia o TAR.GZ e execute AppRun. No NixOS, utilize appimage-run. Consulte as instruções em README.md.
+          On Linux, make the AppImage executable or extract the TAR.GZ and run AppRun. On NixOS, use appimage-run. Read README.md for details.
 
-          O arquivo ``.sha256`` permite verificar a integridade do ZIP. O aplicativo ainda não é assinado digitalmente. Consulte LICENSE e NOTICE.md para as licenças.
+          Verify the downloads using the accompanying SHA-256 files. The Windows application is not digitally signed yet. See LICENSE and NOTICE.md for licensing. Android remains an experimental companion (see android/README.md).
 
-          [Código-fonte correspondente](https://github.com/$env:GITHUB_REPOSITORY/archive/$env:RELEASE_COMMIT.zip)
+          [Brazilian Portuguese release notes](https://github.com/$env:GITHUB_REPOSITORY/blob/$env:RELEASE_COMMIT/CHANGELOG.pt-BR.md)
+
+          [Corresponding source code](https://github.com/$env:GITHUB_REPOSITORY/archive/$env:RELEASE_COMMIT.zip)
           "@
           $notesFile = Join-Path $env:RUNNER_TEMP 'release-notes.md'
           [IO.File]::WriteAllText($notesFile, $notes, [Text.UTF8Encoding]::new($false))

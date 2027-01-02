@@ -9,12 +9,12 @@
  const total=()=>Number(document.querySelector('[data-month-total]').dataset.monthTotal);
  const annual=y=>Number(document.querySelector(`[data-year="${y}"]`).dataset.count);
  try{
-  for(const g of testState.games){g.history=[];g.trash=false}
+  for(const g of testState.games){g.history=[];g.trash=false;g.myPlatforms=[]}testState.games[0].myPlatforms=['PC','Xbox Series'];testState.games[1].myPlatforms=['PC'];
   testState.games[0].history=[entry(year+'-01-01','00:00'),entry(year+'-01-31','23:59'),entry(year+'-12-31','23:59'),entry(year),entry('')];
   testState.games[1].history=[entry(second+'-02-15'),entry(past),entry(past+'-08-12')];
   testState.games[2].history=[entry(year+'-01-01','01:00')];testState.games[2].trash=true;
   await bootstrap();action('nav','stats');
-  check(document.querySelector('#monthlyYear').value===year,'current year selected');
+  check(document.querySelector('#monthlyYear').value===year,'current year selected');const platformCounts=new Map([...document.querySelectorAll('.chart-platform .barrow')].map(row=>[row.querySelector('span').textContent,Number(row.querySelector('b').textContent)]));check(platformCounts.get('PC')===2&&platformCounts.get('Xbox Series')===1,'multi-platform games are counted once per personal platform');
   check(document.querySelectorAll('[data-month]').length===12,'12 months displayed');
   check(monthly(1)===2&&monthly(12)===1&&monthly(2)===0,'repeat completions, month boundaries and trash exclusion');
   check(total()===3&&annual(year)===4,'month total excludes year-only entry, annual includes it');check(document.querySelector('[data-undated]').dataset.undated==='1'&&document.querySelector('[data-metric="trophy"] .value').textContent==='8','undated completion counted in overall totals but not years');
